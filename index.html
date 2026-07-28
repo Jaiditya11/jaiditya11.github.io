@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaiditya Nair — Product Engineer</title>
+<meta name="description" content="The production record of Jaiditya Nair, a product engineer building AI-native consumer software end to end — Python AI services, Node commerce APIs, React Native and Next.js.">
+<meta name="author" content="Jaiditya Nair">
+
+<!-- link previews (Slack, WhatsApp, LinkedIn, X). Set og:url and og:image to
+     your real domain once the site has one. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaiditya Nair — Product Engineer">
+<meta property="og:site_name" content="Jaiditya Nair">
+<meta property="og:description" content="A product engineer building AI-native consumer software end to end, from vector search reliability to the eight pixels of padding.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jaiditya Nair — Product Engineer">
+<meta name="twitter:description" content="A product engineer building AI-native consumer software end to end, from vector search reliability to the eight pixels of padding.">
+
+<!-- browser chrome follows the edition -->
+<meta name="theme-color" content="#f2eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100c" media="(prefers-color-scheme: dark)">
+
+<!-- inline favicon: no extra request, no extra file to lose -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315130e'/%3E%3Ctext x='7' y='24' font-family='Georgia,serif' font-size='23' fill='%23f2eee3'%3EJ%3C/text%3E%3Ccircle cx='24' cy='22' r='3' fill='%23a6382c'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   TOKENS — Day Edition
+   ============================================================ */
+:root{
+  --paper:#f2eee3;
+  --paper-deep:#e6dfcd;
+  --paper-bright:#fbf9f2;
+  --paper-sunk:#eae4d6;
+  --ink:#15130e;
+  --ink-soft:#46423a;
+  --ink-faint:#8a8474;
+  --rule:#15130e;
+  --rule-hair:rgba(21,19,14,.22);
+  --stamp:#a6382c;
+  --stamp-quiet:rgba(166,56,44,.10);
+  --dot:rgba(21,19,14,.16);
+  --grain:rgba(21,19,14,.014);
+  --shadow:rgba(21,19,14,.09);
+
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --f-text:Georgia,"Iowan Old Style",Palatino,"Times New Roman",serif;
+  --f-gothic:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* wanted poster + shooting range. Aged stock in both editions —
+     a poster doesn't stop being paper because the sun went down. */
+  --poster-bg:#e6d9bc;
+  --poster-ink:#241c12;
+  --g-sky1:#bcd8e4;
+  --g-sky2:#f0dfbe;
+  --g-sand:#d3ad7c;
+  --g-sand2:#bd9464;
+  --g-mesa:#9a755a;
+  --g-mesa2:#7d5a44;
+  --g-prop:#6d4e36;
+  --g-bug:#2d2317;
+  --g-bug2:#a6382c;
+
+  --page:1200px;
+  --gut:clamp(18px,3.2vw,44px);
+  /* height of the sticky nav strip; JS keeps it true when the strip wraps */
+  --navh:44px;
+
+  /* motion — theme-independent, so the dark overrides below inherit these */
+  --e-out:cubic-bezier(.2,.7,.25,1);
+  --e-press:cubic-bezier(.3,.8,.3,1);
+  --e-back:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+
+/* Night Edition — printed on dark stock. Ink becomes newsprint cream,
+   the stamp red brightens so it still reads against the ground. */
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#12100c;
+    --paper-deep:#221e18;
+    --paper-bright:#1a1713;
+    --paper-sunk:#0d0b08;
+    --ink:#ece5d5;
+    --ink-soft:#aea695;
+    --ink-faint:#7a7362;
+    --rule:#ece5d5;
+    --rule-hair:rgba(236,229,213,.22);
+    --stamp:#e3634e;
+    --stamp-quiet:rgba(227,99,78,.13);
+    --dot:rgba(236,229,213,.13);
+    --grain:rgba(236,229,213,.016);
+    --shadow:rgba(0,0,0,.5);
+    /* dusk over the territory */
+    --poster-bg:#241d13;
+    --poster-ink:#e7d9b8;
+    --g-sky1:#2b2a44;
+    --g-sky2:#7a4230;
+    --g-sand:#4a3524;
+    --g-sand2:#38271a;
+    --g-mesa:#2b2018;
+    --g-mesa2:#1e150f;
+    --g-prop:#57402c;
+    --g-bug:#0d0906;
+    --g-bug2:#e3634e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12100c;
+  --paper-deep:#221e18;
+  --paper-bright:#1a1713;
+  --paper-sunk:#0d0b08;
+  --ink:#ece5d5;
+  --ink-soft:#aea695;
+  --ink-faint:#7a7362;
+  --rule:#ece5d5;
+  --rule-hair:rgba(236,229,213,.22);
+  --stamp:#e3634e;
+  --stamp-quiet:rgba(227,99,78,.13);
+  --dot:rgba(236,229,213,.13);
+  --grain:rgba(236,229,213,.016);
+  --shadow:rgba(0,0,0,.5);
+  --poster-bg:#241d13;
+  --poster-ink:#e7d9b8;
+  --g-sky1:#2b2a44;
+  --g-sky2:#7a4230;
+  --g-sand:#4a3524;
+  --g-sand2:#38271a;
+  --g-mesa:#2b2018;
+  --g-mesa2:#1e150f;
+  --g-prop:#57402c;
+  --g-bug:#0d0906;
+  --g-bug2:#e3634e;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --paper:#f2eee3;
+  --paper-deep:#e6dfcd;
+  --paper-bright:#fbf9f2;
+  --paper-sunk:#eae4d6;
+  --ink:#15130e;
+  --ink-soft:#46423a;
+  --ink-faint:#8a8474;
+  --rule:#15130e;
+  --rule-hair:rgba(21,19,14,.22);
+  --stamp:#a6382c;
+  --stamp-quiet:rgba(166,56,44,.10);
+  --dot:rgba(21,19,14,.16);
+  --grain:rgba(21,19,14,.014);
+  --shadow:rgba(21,19,14,.09);
+  --poster-bg:#e6d9bc;
+  --poster-ink:#241c12;
+  --g-sky1:#bcd8e4;
+  --g-sky2:#f0dfbe;
+  --g-sand:#d3ad7c;
+  --g-sand2:#bd9464;
+  --g-mesa:#9a755a;
+  --g-mesa2:#7d5a44;
+  --g-prop:#6d4e36;
+  --g-bug:#2d2317;
+  --g-bug2:#a6382c;
+  color-scheme:light;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* the sticky nav overlaps whatever an anchor jump lands on, so every jump
+   target reserves the strip's height plus a little air above its eyebrow */
+section[id]{scroll-margin-top:calc(var(--navh) + 22px)}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-text);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* halftone dot screen + paper grain, fixed so it reads as stock not content */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(var(--dot) .6px,transparent .7px),
+    repeating-linear-gradient(0deg,var(--grain) 0 2px,transparent 2px 4px);
+  background-size:4px 4px,100% 4px;
+  opacity:.5;
+}
+.page{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding:0 var(--gut) 0}
+
+a{color:inherit}
+:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+img{max-width:100%;display:block}
+
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+
+/* ---- reusable type roles ---- */
+.eyebrow{
+  font-family:var(--f-gothic);
+  font-size:.625rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.26em;
+  color:var(--ink-faint);
+}
+.eyebrow--stamp{color:var(--stamp)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.rule{height:1px;background:var(--rule-hair);border:0}
+.rule--heavy{height:3px;background:var(--rule);opacity:.9}
+.rule--double{height:0;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding-top:3px;background:none}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{padding-top:clamp(20px,4vw,40px)}
+.masthead__kicker{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  justify-content:space-between;padding-bottom:9px;
+}
+.masthead__name{
+  font-family:var(--f-display);
+  font-size:clamp(2.9rem,11.5vw,7.4rem);
+  line-height:.86;
+  letter-spacing:-.028em;
+  margin:clamp(10px,2vw,18px) 0 clamp(12px,2.2vw,20px);
+  text-transform:uppercase;
+}
+.masthead__name em{font-style:normal;color:var(--stamp)}
+.edition{
+  display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;
+  align-items:baseline;padding:9px 0 10px;
+}
+.edition span{font-family:var(--f-gothic);font-size:.6875rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.2em;color:var(--ink-soft)}
+
+/* theme switch — styled as an edition selector, which is the honest
+   metaphor for a newspaper that prints a day and a night run */
+.switch{
+  display:inline-flex;align-items:stretch;border:1px solid var(--rule-hair);
+  background:var(--paper-bright);
+}
+.switch button{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.18em;
+  padding:7px 11px;border:0;background:none;color:var(--ink-faint);
+  cursor:pointer;transition:background .18s,color .18s;
+}
+.switch button+button{border-left:1px solid var(--rule-hair)}
+.switch button:hover{color:var(--ink)}
+/* background-color, not the shorthand — the shorthand would reset the
+   background-image the hover ink-flood is painted with */
+.switch button[aria-pressed="true"]{background-color:var(--ink);color:var(--paper)}
+
+/* ---- sticky nav strip ---- */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);
+  border-top:1px solid var(--rule-hair);
+  border-bottom:3px solid var(--rule);
+  margin-bottom:clamp(26px,4vw,44px);
+}
+.nav__in{
+  max-width:var(--page);margin:0 auto;padding:0 var(--gut);
+  display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.6vw,30px);align-items:center;
+  min-height:40px;
+}
+.nav a{
+  font-family:var(--f-gothic);font-size:.625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;text-decoration:none;
+  color:var(--ink-soft);padding:12px 0;transition:color .18s;
+}
+.nav a:hover{color:var(--stamp)}
+.nav__sig{
+  margin-left:auto;font-family:var(--f-mono);font-size:.625rem;
+  color:var(--ink-faint);letter-spacing:.04em;
+}
+
+/* ============================================================
+   SECTION SCAFFOLD
+   ============================================================ */
+.dept{padding-bottom:clamp(38px,6vw,66px)}
+.dept__head{
+  display:flex;align-items:baseline;gap:16px;
+  border-bottom:1px solid var(--rule);padding-bottom:7px;
+  margin-bottom:clamp(20px,3vw,30px);
+}
+.dept__name{
+  font-family:var(--f-gothic);font-size:.6875rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.32em;white-space:nowrap;
+}
+.dept__note{
+  margin-left:auto;font-family:var(--f-mono);font-size:.6875rem;
+  color:var(--ink-faint);text-align:right;
+}
+
+/* ============================================================
+   LEAD STORY
+   ============================================================ */
+.lead{display:grid;gap:clamp(24px,3.4vw,40px);grid-template-columns:1fr}
+@media (min-width:920px){.lead{grid-template-columns:1.62fr .95fr}}
+.lead__hed{
+  font-family:var(--f-display);
+  font-size:clamp(1.95rem,4.5vw,3.4rem);
+  line-height:1.02;letter-spacing:-.02em;margin-bottom:16px;
+}
+.lead__deck{
+  font-family:var(--f-text);font-size:clamp(1.02rem,1.5vw,1.2rem);
+  font-style:italic;color:var(--ink-soft);line-height:1.5;
+  padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--rule-hair);
+}
+.lead__byline{
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+  font-family:var(--f-gothic);font-size:.625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);
+  margin-bottom:18px;
+}
+.lead__body{columns:1;column-gap:26px;column-rule:1px solid var(--rule-hair)}
+@media (min-width:640px){.lead__body{columns:2}}
+.lead__body p{margin-bottom:.85em;text-align:justify;hyphens:auto}
+.lead__body p:first-child::first-letter{
+  float:left;font-family:var(--f-display);font-size:3.45em;line-height:.78;
+  padding:.06em .1em 0 0;color:var(--stamp);
+}
+.lead__body p:last-child{margin-bottom:0}
+
+/* figures box */
+.figures{border:1px solid var(--rule);background:var(--paper-bright);align-self:start}
+.figures__cap{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.26em;
+  background:var(--ink);color:var(--paper);padding:7px 12px;
+}
+.figures dl{margin:0;padding:4px 12px 10px}
+.figures div{display:flex;align-items:baseline;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--rule-hair)}
+.figures div:last-child{border-bottom:0}
+.figures dt{font-family:var(--f-gothic);font-size:.625rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.13em;color:var(--ink-soft);flex:1}
+.figures dd{margin:0;font-family:var(--f-mono);font-size:1.02rem;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.figures dd b{font-weight:400;color:var(--stamp)}
+/* word-valued rows sit smaller than the numerals so the column still reads as a figure table */
+.figures dd.t{font-size:.75rem;white-space:normal;text-align:right;color:var(--ink-soft)}
+
+/* ============================================================
+   THROUGH-LINE LEDGER
+   ============================================================ */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;padding:10px 14px 10px 0;vertical-align:baseline;
+  border-bottom:1px solid var(--rule-hair)}
+thead th{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:6px;
+}
+tbody tr:last-child td{border-bottom:0}
+td.yr{font-family:var(--f-mono);font-size:.8125rem;white-space:nowrap;
+  color:var(--stamp);width:1%}
+td.what{font-family:var(--f-text)}
+td.echo{color:var(--ink-soft);font-style:italic}
+
+/* ============================================================
+   DISPATCHES (case studies)
+   ============================================================ */
+.dispatch{padding:clamp(22px,3.4vw,32px) 0;border-top:1px solid var(--rule-hair)}
+.dispatch:first-of-type{border-top:0;padding-top:0}
+.dispatch__grid{display:grid;gap:clamp(16px,2.6vw,32px);grid-template-columns:1fr}
+@media (min-width:880px){.dispatch__grid{grid-template-columns:128px 1fr}}
+.dispatch__slug{display:flex;flex-direction:column;gap:7px}
+.dispatch__no{font-family:var(--f-display);font-size:1.9rem;line-height:1;
+  color:var(--stamp)}
+.dispatch__tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  font-family:var(--f-gothic);font-size:.5rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;
+  border:1px solid var(--rule-hair);padding:3px 6px;color:var(--ink-soft);
+  white-space:nowrap;
+}
+.dispatch__hed{
+  font-family:var(--f-display);font-size:clamp(1.35rem,2.7vw,2.05rem);
+  line-height:1.1;letter-spacing:-.015em;margin-bottom:11px;
+}
+.dispatch__deck{font-style:italic;color:var(--ink-soft);margin-bottom:14px}
+.dispatch__body{columns:1;column-gap:26px;column-rule:1px solid var(--rule-hair)}
+@media (min-width:1040px){.dispatch__body{columns:2}}
+.dispatch__body p{margin-bottom:.8em}
+.dispatch__body p:last-child{margin-bottom:0}
+.dispatch__body strong{font-weight:400;font-style:italic;color:var(--ink)}
+
+/* the "why" pull — the argument, set apart from the narration */
+.why{
+  break-inside:avoid;margin:0 0 .9em;padding:12px 0 12px 15px;
+  border-left:3px solid var(--stamp);background:var(--stamp-quiet);
+}
+.why b{
+  display:block;font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--stamp);
+  margin-bottom:5px;
+}
+/* technical note — the mono ledger under a story */
+.tech{
+  break-inside:avoid;border:1px solid var(--rule-hair);background:var(--paper-sunk);
+  padding:11px 13px;margin-top:4px;
+}
+.tech b{
+  display:block;font-family:var(--f-gothic);font-size:.5rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);
+  margin-bottom:6px;
+}
+.tech span{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft);
+  line-height:1.75}
+.result{
+  display:inline-block;font-family:var(--f-mono);font-size:.75rem;
+  background:var(--ink);color:var(--paper);padding:3px 8px;margin-top:8px;
+}
+
+/* ============================================================
+   LEDGER (career)
+   ============================================================ */
+.post{
+  display:grid;gap:4px clamp(16px,2.6vw,30px);grid-template-columns:1fr;
+  padding:clamp(15px,2.4vw,21px) 0;border-bottom:1px solid var(--rule-hair);
+}
+@media (min-width:760px){.post{grid-template-columns:132px 1fr;align-items:baseline}}
+.post:last-child{border-bottom:0}
+.post__when{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-faint);
+  line-height:1.5}
+.post__role{font-family:var(--f-display);font-size:clamp(1.12rem,1.9vw,1.42rem);
+  line-height:1.2}
+.post__org{font-family:var(--f-gothic);font-size:.625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;color:var(--stamp);margin:5px 0 8px}
+.post__org i{font-style:normal;color:var(--ink-faint)}
+.post p{color:var(--ink-soft);max-width:64ch}
+/* sub-headings inside a post, so a full-stack role reads as one at a glance */
+.post h4{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--stamp);
+  margin:16px 0 4px;padding-bottom:4px;
+  border-bottom:1px solid var(--rule-hair);max-width:64ch;
+}
+.post ul{margin:8px 0 0;padding-left:17px;color:var(--ink-soft);max-width:64ch}
+.post li{margin-bottom:4px}
+.post .why{margin-top:11px;max-width:66ch}
+
+/* ============================================================
+   STACK INDEX — set like classified columns
+   ============================================================ */
+.index{columns:1;column-gap:clamp(22px,3vw,38px);
+  column-rule:1px solid var(--rule-hair)}
+@media (min-width:620px){.index{columns:2}}
+@media (min-width:1000px){.index{columns:3}}
+.index__grp{break-inside:avoid;margin-bottom:19px}
+.index__grp h3{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.24em;color:var(--stamp);
+  border-bottom:1px solid var(--rule-hair);padding-bottom:5px;margin-bottom:7px;
+}
+.index__grp p{font-family:var(--f-mono);font-size:.75rem;line-height:1.85;
+  color:var(--ink-soft)}
+
+/* ============================================================
+   RECORD (publication / education / projects)
+   ============================================================ */
+.record{display:grid;gap:clamp(20px,3vw,32px);grid-template-columns:1fr}
+@media (min-width:840px){.record{grid-template-columns:1.25fr 1fr}}
+.card{border:1px solid var(--rule-hair);background:var(--paper-bright);
+  padding:clamp(15px,2.2vw,21px)}
+.card--stamp{border-color:var(--stamp);border-width:1px 1px 1px 3px}
+.card h3{font-family:var(--f-display);font-size:clamp(1.08rem,1.8vw,1.32rem);
+  line-height:1.22;margin-bottom:7px}
+.card .meta{font-family:var(--f-mono);font-size:.6875rem;color:var(--ink-faint);
+  margin-bottom:9px}
+.card p{color:var(--ink-soft);margin-bottom:.7em}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:17px;color:var(--ink-soft)}
+.card li{margin-bottom:4px}
+.card+.card{margin-top:clamp(14px,2vw,18px)}
+
+/* ============================================================
+   CONTACT + COLOPHON
+   ============================================================ */
+.contact{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:clamp(26px,4vw,42px) 0;display:grid;gap:clamp(20px,3vw,34px);
+  grid-template-columns:1fr}
+@media (min-width:820px){.contact{grid-template-columns:1.1fr 1fr}}
+.contact__hed{font-family:var(--f-display);
+  font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.04;letter-spacing:-.018em;
+  margin-bottom:12px}
+.contact p{color:var(--ink-soft);max-width:52ch}
+.wires{display:flex;flex-direction:column}
+.wire{
+  display:flex;align-items:baseline;gap:14px;padding:11px 0;
+  border-bottom:1px solid var(--rule-hair);text-decoration:none;
+}
+.wire:last-child{border-bottom:0}
+.wire span{font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);
+  width:76px;flex:none}
+.wire b{font-family:var(--f-mono);font-size:.875rem;font-weight:400;
+  transition:color .18s;word-break:break-all}
+.wire:hover b{color:var(--stamp)}
+.colophon{padding:20px 0 clamp(34px,5vw,56px);display:flex;flex-wrap:wrap;
+  gap:8px 24px;justify-content:space-between}
+.colophon p{font-family:var(--f-mono);font-size:.6875rem;color:var(--ink-faint);
+  max-width:60ch}
+
+/* ============================================================
+   THE SHOOTING GALLERY — a wanted poster nailed to the page
+   ============================================================ */
+.wanted{
+  position:relative;
+  background:var(--poster-bg);
+  color:var(--poster-ink);
+  border:2px solid var(--poster-ink);
+  outline:1px solid var(--poster-ink);outline-offset:5px;
+  padding:clamp(16px,2.6vw,30px) clamp(14px,2.4vw,30px) clamp(14px,2vw,22px);
+  transform:rotate(-.65deg);
+  box-shadow:0 22px 40px -28px rgba(0,0,0,.65);
+  margin:6px 6px 10px;
+  /* coffee rings and sun-bleach, so the stock reads as aged */
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(120,80,30,.13),transparent 22%),
+    radial-gradient(circle at 88% 74%,rgba(120,80,30,.10),transparent 26%),
+    radial-gradient(circle at 52% 96%,rgba(60,35,10,.09),transparent 20%);
+}
+/* nails holding it up */
+.wanted::before,.wanted::after{
+  content:"";position:absolute;top:9px;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#d9cdb4,#4a3b28 62%,#20180f);
+  box-shadow:0 2px 3px rgba(0,0,0,.45);
+}
+.wanted::before{left:14px}
+.wanted::after{right:14px}
+
+.wanted__office{
+  text-align:center;font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.3em;opacity:.72;
+}
+.wanted__word{
+  text-align:center;font-family:var(--f-display);
+  font-size:clamp(3rem,13vw,7.6rem);line-height:.82;
+  text-transform:uppercase;letter-spacing:.02em;font-weight:700;
+  transform:scaleY(1.16);transform-origin:center;
+  margin:clamp(10px,1.8vw,16px) 0 clamp(14px,2.2vw,22px);
+  text-shadow:2px 0 0 rgba(0,0,0,.12);
+}
+.wanted__alive{
+  text-align:center;font-family:var(--f-display);font-style:italic;
+  font-size:clamp(.95rem,2vw,1.3rem);letter-spacing:.14em;
+  text-transform:uppercase;margin-top:-6px;
+}
+.wanted__rule{height:0;border-top:2px solid var(--poster-ink);
+  border-bottom:1px solid var(--poster-ink);padding-top:2px;margin:12px 0}
+.wanted__charge{
+  text-align:center;max-width:56ch;margin:0 auto clamp(12px,2vw,18px);
+  font-family:var(--f-text);font-size:.9375rem;line-height:1.5;
+}
+.wanted__charge b{font-weight:400;font-style:italic}
+
+/* --- the range --- */
+.range{border:2px solid var(--poster-ink);background:var(--g-sky2)}
+/* the veil covers the stage only — never the HUD, or Reload would be unclickable */
+.range__stage{position:relative}
+.range canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;
+  cursor:crosshair;touch-action:manipulation}
+.range__hud{
+  display:flex;flex-wrap:wrap;gap:10px clamp(12px,2.4vw,26px);align-items:center;
+  border-top:2px solid var(--poster-ink);padding:9px clamp(10px,1.8vw,15px);
+  background:var(--poster-bg);
+}
+.hudblock{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hudblock span{font-family:var(--f-gothic);font-size:.5rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.24em;opacity:.66}
+.hudblock b{font-family:var(--f-mono);font-size:1.06rem;font-weight:400;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hudblock--bounty b{color:var(--stamp);font-size:1.24rem}
+
+/* six-shooter cylinder */
+.cyl{position:relative;width:46px;height:46px;flex:none;
+  border:2px solid var(--poster-ink);border-radius:50%;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cyl i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;
+  border-radius:50%;border:1px solid var(--poster-ink);
+  background:var(--poster-ink);transition:background .16s}
+.cyl i.spent{background:transparent}
+.cyl__hub{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;
+  border-radius:50%;background:var(--poster-ink);opacity:.5}
+
+/* fuse timer */
+.fuse{flex:1;min-width:110px;height:9px;border:1px solid var(--poster-ink);
+  position:relative;overflow:hidden}
+.fuse i{position:absolute;inset:0;transform-origin:left center;
+  background:repeating-linear-gradient(90deg,var(--stamp) 0 6px,
+    rgba(0,0,0,.22) 6px 10px)}
+
+.range__btn{
+  font-family:var(--f-gothic);font-size:.625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;cursor:pointer;
+  background:var(--poster-ink);color:var(--poster-bg);
+  border:2px solid var(--poster-ink);padding:9px 15px;
+}
+.range__btn:hover{background:var(--stamp);border-color:var(--stamp)}
+.range__btn--ghost{background:transparent;color:var(--poster-ink)}
+.range__btn--ghost:hover{background:var(--poster-ink);color:var(--poster-bg);
+  border-color:var(--poster-ink)}
+
+/* overlays: the call to draw, and the verdict */
+.range__veil{
+  position:absolute;inset:0;display:grid;place-content:center;gap:12px;
+  text-align:center;padding:18px;background:rgba(20,14,6,.72);
+  color:#f0e6cf;
+}
+.range__veil[hidden]{display:none}
+.range__veil h3{font-family:var(--f-display);
+  font-size:clamp(1.5rem,4.4vw,2.7rem);line-height:1.02;text-transform:uppercase;
+  letter-spacing:.02em}
+.range__veil p{font-family:var(--f-text);font-size:.9375rem;max-width:44ch;
+  margin:0 auto;opacity:.9}
+.range__veil .rating{font-family:var(--f-gothic);font-size:.625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.3em;color:var(--stamp)}
+.range__veil .take{font-family:var(--f-mono);font-size:1.6rem;color:#f7ecd3}
+.range__veil button{justify-self:center}
+
+/* the ticker: which outlaw you just took in, and what it did */
+.range__wire{
+  border-top:1px dashed var(--poster-ink);padding:9px clamp(10px,1.8vw,15px);
+  min-height:2.9em;background:var(--poster-bg);
+}
+.range__wire p{font-family:var(--f-mono);font-size:.75rem;line-height:1.5;
+  opacity:.85}
+.range__wire b{color:var(--stamp);font-weight:400}
+
+.wanted__foot{
+  text-align:center;font-family:var(--f-gothic);font-size:.5rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.26em;opacity:.6;margin-top:12px;
+}
+
+/* ============================================================
+   FURNITURE & FLOURISHES
+   ============================================================ */
+
+/* --- the revolver sight. One red-orange that reads on both stocks, so the
+   cursor isn't duplicated across three theme blocks. --- */
+:root{
+  --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='10.6' fill='none' stroke='rgba(0,0,0,.35)' stroke-width='3'/%3E%3Ccircle cx='13' cy='13' r='10.6' fill='none' stroke='%23d0503c' stroke-width='1.6'/%3E%3Cpath d='M13 0.5v6M13 19.5v6M0.5 13h6M19.5 13h6' stroke='rgba(0,0,0,.35)' stroke-width='3'/%3E%3Cpath d='M13 0.5v6M13 19.5v6M0.5 13h6M19.5 13h6' stroke='%23d0503c' stroke-width='1.6'/%3E%3Ccircle cx='13' cy='13' r='1.7' fill='%23d0503c'/%3E%3C/svg%3E") 13 13,crosshair;
+}
+body{cursor:var(--cur)}
+a,button,summary,.tag,.wire,.card{cursor:var(--cur)}
+.range canvas{cursor:var(--cur)}
+
+/* --- LATE WIRE ticker ------------------------------------------------ */
+/* the ticker now carries the gap that used to sit under the nav */
+.nav{margin-bottom:0}
+.tick{
+  display:flex;align-items:stretch;
+  border-bottom:1px solid var(--rule-hair);
+  background:var(--paper-bright);
+  margin-bottom:clamp(22px,3.4vw,38px);
+  overflow:hidden;
+}
+.tick__tag{
+  flex:none;display:flex;align-items:center;gap:7px;
+  background:var(--stamp);color:#f7ecd9;
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;padding:0 13px;
+}
+.tick__win{position:relative;flex:1;min-width:0;overflow:hidden}
+.tick__track{
+  display:flex;gap:0;white-space:nowrap;width:max-content;
+  padding:8px 0;will-change:transform;
+}
+@media (prefers-reduced-motion:no-preference){
+  .tick__track{animation:runWire 46s linear infinite}
+  .tick:hover .tick__track,.tick:focus-within .tick__track{animation-play-state:paused}
+}
+@keyframes runWire{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick__item{
+  font-family:var(--f-gothic);font-size:.6875rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.13em;color:var(--ink-soft);
+  padding:0 16px;
+}
+.tick__item::after{content:"◆";color:var(--stamp);margin-left:16px;font-size:.5rem;
+  vertical-align:middle}
+
+/* --- scroll progress, as a burning fuse across the very top ---------- */
+.progfuse{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;
+  pointer-events:none}
+.progfuse i{
+  display:block;height:100%;width:100%;transform:scaleX(0);
+  transform-origin:left center;
+  background:repeating-linear-gradient(90deg,
+    var(--stamp) 0 7px,rgba(120,50,30,.55) 7px 12px);
+}
+.progfuse b{
+  position:absolute;top:-2.5px;left:0;width:8px;height:8px;border-radius:50%;
+  background:#ffd9a0;box-shadow:0 0 9px 3px rgba(255,150,60,.85),
+    0 0 18px 7px rgba(220,80,30,.4);opacity:0;
+}
+@media (prefers-reduced-motion:no-preference){
+  .progfuse b{animation:ember .5s steps(2,end) infinite alternate}
+}
+@keyframes ember{from{transform:scale(.8)}to{transform:scale(1.25)}}
+
+/* nav marks where you are, reusing the ink underline */
+.nav a.is-here{color:var(--stamp)}
+.nav a.is-here::after{transform:scaleX(1)}
+
+/* --- newsprint fold ------------------------------------------------- */
+.fold{
+  position:fixed;left:0;right:0;top:38%;height:26px;z-index:3;
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,var(--fold-dark) 46%,var(--fold-lite) 54%,rgba(0,0,0,0) 100%);
+  opacity:.75;
+}
+:root{--fold-dark:rgba(21,19,14,.055);--fold-lite:rgba(255,255,255,.5)}
+@media (prefers-color-scheme:dark){
+  :root{--fold-dark:rgba(0,0,0,.3);--fold-lite:rgba(236,229,213,.05)}
+}
+:root[data-theme="dark"]{--fold-dark:rgba(0,0,0,.3);--fold-lite:rgba(236,229,213,.05)}
+:root[data-theme="light"]{--fold-dark:rgba(21,19,14,.055);--fold-lite:rgba(255,255,255,.5)}
+
+/* --- hot-metal type: each slug drops into the chase ------------------ */
+.masthead__name.is-set .ch{display:inline-block;will-change:transform}
+@media (prefers-reduced-motion:no-preference){
+  .masthead__name.is-set .ch{
+    animation:setType .6s cubic-bezier(.2,1.5,.5,1) both;
+    animation-delay:calc(.2s + var(--d,0)*.055s);
+  }
+  /* only the un-split fallback keeps the old whole-word settle */
+  .masthead__name.is-set{animation:none}
+}
+@keyframes setType{
+  0%{opacity:0;transform:translateY(-30px) rotate(-7deg)}
+  60%{opacity:1}
+  100%{opacity:1;transform:none}
+}
+
+/* --- halftone: cards resolve from a dot screen ----------------------- */
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 42%,transparent 45%);
+  background-size:9px 9px;opacity:.42;
+  transition:opacity .85s var(--e-out),background-size .85s var(--e-out);
+}
+.reveal.in .card::after{opacity:0;background-size:2px 2px}
+@media (prefers-reduced-motion:reduce){.card::after{display:none}}
+
+/* --- lasso: the rope drops over anything you can act on -------------- */
+button{position:relative}
+button::before{
+  content:"";position:absolute;inset:-7px -11px;border:2px dashed var(--stamp);
+  border-radius:50%;opacity:0;transform:scale(.62) rotate(-16deg);
+  transition:opacity .22s var(--e-out),transform .38s var(--e-back);
+  pointer-events:none;
+}
+button:hover::before,button:focus-visible::before{opacity:.85;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  button:hover::before{animation:rope 5s linear infinite}
+}
+@keyframes rope{to{transform:rotate(360deg)}}
+
+/* --- sound toggle, matching the edition switch ----------------------- */
+.snd{
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.18em;padding:7px 11px;
+  border:1px solid var(--rule-hair);background:var(--paper-bright);
+  color:var(--ink-faint);cursor:var(--cur);
+}
+.snd:hover{color:var(--ink)}
+.snd[aria-pressed="true"]{background:var(--stamp);border-color:var(--stamp);
+  color:#f7ecd9}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+
+/* --- ricochet: the click leaves a hole and throws sparks ------------- */
+.shot{position:fixed;z-index:70;pointer-events:none;width:0;height:0}
+.shot u{
+  position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 40% 36%,#3a2717,#0d0805 70%);
+  box-shadow:0 0 0 2px rgba(20,13,6,.28);
+}
+.shot b{
+  position:absolute;left:0;top:-1px;width:13px;height:2px;transform-origin:0 50%;
+  background:linear-gradient(90deg,#ffd9a0,rgba(214,80,40,0));
+  transform:rotate(var(--a,0deg));
+}
+@media (prefers-reduced-motion:no-preference){
+  .shot u{animation:holePunch .85s var(--e-out) forwards}
+  .shot b{animation:sparkFly .36s ease-out forwards}
+}
+@keyframes holePunch{
+  0%{transform:scale(.25);opacity:0}
+  16%{transform:scale(1.3);opacity:1}
+  55%{transform:scale(1);opacity:.9}
+  100%{transform:scale(.96);opacity:0}
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:rotate(var(--a,0deg)) translateX(2px) scaleX(.35)}
+  100%{opacity:0;transform:rotate(var(--a,0deg)) translateX(30px) scaleX(1.5)}
+}
+
+/* ============================================================
+   MOTION SYSTEM
+   Two vocabularies, used consistently:
+
+   THE PRESS   — letterpress depress on strike, ink bleeding into stock,
+                 CMYK misregistration on hover (the red plate a hair off),
+                 rules drawing in like a plate laying down.
+   THE STAMP   — every click lands a rubber stamp: it slams, bites, fades.
+
+   Everything animates transform/opacity only, and the whole system
+   collapses to static under prefers-reduced-motion.
+   ============================================================ */
+
+/* --- shared strike behaviour: press it, it goes down --- */
+a,button,.tag,.card,.wire,.post,.dispatch,tbody tr,.figures div{
+  transition:transform .16s var(--e-press),box-shadow .22s var(--e-out),
+             color .2s var(--e-out),background .22s var(--e-out),
+             border-color .22s var(--e-out),text-shadow .2s var(--e-out);
+}
+a:active,button:active,.tag:active,.wire:active{
+  transform:translateY(1.5px) scale(.988);
+}
+
+/* --- INK BLEED + MISREGISTRATION -------------------------------
+   On hover the red plate slips a hair out of register, exactly the
+   way a rushed newspaper run prints. Cheap: one text-shadow. */
+.nav a:hover,.wire:hover b,.dispatch:hover .dispatch__hed,
+.post:hover .post__role,.card:hover h3{
+  text-shadow:1.4px 0 0 var(--stamp),-.6px 0 0 rgba(0,0,0,.05);
+}
+
+/* --- NAV: ink underline wipes in from the left ---
+   .nav a out-specifies the shared strike rule above, so it restates it. */
+.nav a{position:relative;
+  transition:color .2s var(--e-out),text-shadow .2s var(--e-out),
+             transform .16s var(--e-press)}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;
+  background:var(--stamp);transform:scaleX(0);transform-origin:left center;
+  transition:transform .34s var(--e-out);
+}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.nav{transition:box-shadow .3s var(--e-out)}
+.nav.is-stuck{box-shadow:0 10px 22px -14px var(--shadow)}
+
+/* --- MASTHEAD: the plate lays down, then the type settles --- */
+.masthead__kicker,.masthead .rule--double,.masthead__name,
+.masthead .rule,.edition{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .masthead__kicker{animation:fadeUp .5s var(--e-out) both}
+  .masthead .rule--double{animation:layPlate .62s var(--e-out) .1s both;
+    transform-origin:left center}
+  .masthead__name:not(.is-set){animation:settle .9s var(--e-out) .22s both}
+  .masthead .rule{animation:layPlate .6s var(--e-out) .5s both;
+    transform-origin:right center}
+  .edition{animation:fadeUp .55s var(--e-out) .6s both}
+  .nav__in>*{animation:fadeUp .45s var(--e-out) both;
+    animation-delay:calc(.66s + var(--i,0)*.045s)}
+}
+@keyframes layPlate{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes settle{
+  from{opacity:0;letter-spacing:.055em;transform:translateY(6px)}
+  to{opacity:1;letter-spacing:-.028em;transform:none}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* the drop cap soaks in */
+@media (prefers-reduced-motion:no-preference){
+  .lead__body p:first-child::first-letter{animation:soak .9s var(--e-out) .8s both}
+}
+@keyframes soak{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+
+/* --- SCROLL REVEAL: sheets coming off the press, slightly askew --- */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(16px) rotate(-.35deg);
+    transition:opacity .68s var(--e-out),transform .68s var(--e-out)}
+  /* once a sheet has landed, hand transform back to the fast strike timing —
+     otherwise a hover on a revealed card would crawl at the reveal's .68s */
+  .reveal.in{opacity:1;transform:none;
+    transition:transform .18s var(--e-press),box-shadow .22s var(--e-out)}
+  /* department rules draw across as the section arrives */
+  .dept__head{position:relative}
+  .dept__head::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:var(--stamp);transform:scaleX(0);transform-origin:left center;
+  }
+  .reveal.in .dept__head::after,.dept__head.in::after{
+    animation:layPlate .7s var(--e-out) .12s both}
+  /* the department name spreads out into position */
+  .reveal.in .dept__name{animation:spread .6s var(--e-out) both}
+  @keyframes spread{
+    from{opacity:0;letter-spacing:.14em}to{opacity:1;letter-spacing:.32em}}
+  /* the red rule on a WHY pull draws downward */
+  .why{position:relative;border-left-color:transparent}
+  .why::before{
+    content:"";position:absolute;left:-3px;top:0;bottom:0;width:3px;
+    background:var(--stamp);transform:scaleY(0);transform-origin:top center;
+    transition:transform .55s var(--e-out) .2s;
+  }
+  .reveal.in .why::before,.post.in .why::before{transform:scaleY(1)}
+}
+
+/* --- DISPATCHES: the slug number stamps itself --- */
+.dispatch__no{display:inline-block;transition:transform .3s var(--e-back),color .3s}
+.dispatch:hover .dispatch__no{transform:rotate(-7deg) scale(1.14)}
+.dispatch__tags .tag{transition:transform .26s var(--e-back),background .22s,
+  color .22s,border-color .22s}
+.dispatch:hover .dispatch__tags .tag:nth-child(1){transform:translateX(2px)}
+.dispatch:hover .dispatch__tags .tag:nth-child(2){transform:translateX(4px)}
+.dispatch:hover .dispatch__tags .tag:nth-child(3){transform:translateX(6px)}
+.dispatch{position:relative}
+.dispatch::before{
+  content:"";position:absolute;left:calc(var(--gut)*-.5);top:0;bottom:0;width:2px;
+  background:var(--stamp);transform:scaleY(0);transform-origin:center;
+  transition:transform .4s var(--e-out);
+}
+.dispatch:hover::before{transform:scaleY(1)}
+
+/* tags: struck like type — ink fills, letter bites down */
+.tag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);
+  transform:translateY(-1px)}
+
+/* --- FIGURES + TABLE ROWS: a ledger rule sweeps under the entry --- */
+.figures div{position:relative}
+.figures div::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--stamp);transform:scaleX(0);transform-origin:left center;
+  transition:transform .38s var(--e-out);
+}
+.figures div:hover::after{transform:scaleX(1)}
+/* table rows light their own rule — a pseudo-element on <tr> is unreliable
+   across engines, so the cell border carries it instead */
+tbody tr td{transition:border-color .3s var(--e-out),color .22s,text-shadow .22s}
+tbody tr:hover td{border-bottom-color:var(--stamp)}
+.figures div:hover dd,tbody tr:hover td.yr{color:var(--stamp)}
+.figures div:hover{transform:translateX(3px)}
+tbody tr:hover{transform:translateX(4px)}
+tbody tr:hover td.what{text-shadow:.9px 0 0 var(--stamp)}
+
+/* --- CARDS: a sheet nailed to a post, lifting and swaying --- */
+.card{position:relative;transform-origin:12% 0}
+.card:hover{transform:translateY(-3px) rotate(.32deg);
+  box-shadow:0 16px 30px -20px var(--shadow),0 3px 0 -2px var(--rule-hair)}
+.card--stamp:hover{border-left-color:var(--stamp)}
+
+/* --- POSTS in the ledger --- */
+.post:hover{transform:translateX(3px)}
+.post:hover .post__when{color:var(--stamp)}
+
+/* --- CONTACT WIRES: the telegraph line runs out to meet you --- */
+.wire{position:relative;overflow:hidden}
+.wire::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;right:0;
+  background:repeating-linear-gradient(90deg,var(--stamp) 0 5px,transparent 5px 9px);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .5s var(--e-out);
+}
+.wire:hover::after{transform:scaleX(1)}
+.wire:hover span{color:var(--stamp);letter-spacing:.26em}
+.wire span{transition:color .22s,letter-spacing .3s var(--e-out)}
+/* .wire b out-specifies the shared rule, so it restates what it needs */
+.wire b{transition:color .2s var(--e-out),text-shadow .2s var(--e-out)}
+.wire:hover{transform:translateX(4px)}
+
+/* --- RESULT BADGE: struck harder --- */
+.result{transition:transform .24s var(--e-back),background .22s}
+.result:hover{transform:translateY(-2px) rotate(-1.2deg);background:var(--stamp)}
+
+/* --- EDITION SWITCH: the lever throws, ink floods up from the base ---
+   Painted with background-size rather than a z-index:-1 pseudo-element,
+   which would have dropped behind the switch's own background. */
+.switch button{
+  background-image:linear-gradient(var(--stamp),var(--stamp));
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 0;
+  transition:background-size .3s var(--e-out),color .2s var(--e-out),
+             transform .14s var(--e-press);
+}
+.switch button:hover{background-size:100% 100%;color:var(--paper)}
+.switch button[aria-pressed="true"]{background-color:var(--ink);color:var(--paper)}
+.switch button[aria-pressed="true"]:hover{background-size:100% 100%}
+.switch button:active{transform:translateY(2px)}
+
+/* --- THE PLATE CHANGE: swapping editions runs a fresh plate across --- */
+.plate{
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,var(--stamp) 42%,
+    var(--ink) 52%,var(--stamp) 62%,transparent 100%);
+  opacity:.32;transform:translateX(-105%);
+}
+@media (prefers-reduced-motion:no-preference){
+  .plate{animation:runPlate .72s cubic-bezier(.66,0,.34,1) forwards}
+}
+@keyframes runPlate{
+  0%{transform:translateX(-105%)}
+  100%{transform:translateX(105%)}
+}
+
+/* --- reduced motion: everything holds still --- */
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .why{border-left-color:var(--stamp)}
+  .why::before{display:none}
+  .dept__head::after{display:none}
+  *{animation:none!important}
+  a:active,button:active,.tag:active,.wire:active,
+  .card:hover,.post:hover,.wire:hover,.figures div:hover,
+  tbody tr:hover,.dispatch:hover .dispatch__no{transform:none}
+}
+
+@media print{
+  body::before,.nav,.switch{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+}
+</style>
+</head>
+<body>
+
+<!-- fixed furniture: read progress and the fold in the sheet -->
+<div class="progfuse" aria-hidden="true"><i id="fuseRope"></i><b id="fuseEmber"></b></div>
+<div class="fold" id="fold" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="masthead">
+    <div class="masthead__kicker">
+      <p class="eyebrow">The Production Record of a Product Engineer</p>
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Edition">
+          <button type="button" id="dayBtn" aria-pressed="false">Day Edition</button>
+          <button type="button" id="nightBtn" aria-pressed="false">Night Edition</button>
+        </div>
+        <button class="snd" type="button" id="sndBtn" aria-pressed="false">Sound Off</button>
+      </div>
+    </div>
+    <hr class="rule--double">
+    <h1 class="masthead__name">Jaiditya<em>.</em></h1>
+    <hr class="rule">
+    <div class="edition">
+      <span>Vol. I &nbsp;·&nbsp; No. 1</span>
+      <span>Gurugram, India</span>
+      <span>Full Stack &nbsp;·&nbsp; AI Systems &nbsp;·&nbsp; Product</span>
+      <span class="mono">Est. 2025</span>
+    </div>
+  </header>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav__in">
+    <a href="#lead">Front Page</a>
+    <a href="#arc">The Arc</a>
+    <a href="#dispatches">Dispatches</a>
+    <a href="#range">The Gallery</a>
+    <a href="#ledger">The Ledger</a>
+    <a href="#stack">Stack Index</a>
+    <a href="#record">The Record</a>
+    <a href="#contact">Contact</a>
+    <span class="nav__sig">Product Engineer @ Shoppin&#39;</span>
+  </div>
+</nav>
+
+<div class="tick">
+  <span class="tick__tag">Late Wire</span>
+  <div class="tick__win"><div class="tick__track" id="tickTrack"></div></div>
+</div>
+
+<div class="page">
+
+  <!-- =================== LEAD =================== -->
+  <section class="dept" id="lead">
+    <div class="lead">
+      <article>
+        <p class="eyebrow eyebrow--stamp" style="margin-bottom:12px">Lead Story</p>
+        <h2 class="lead__hed">Ships across six services, five languages, and every layer in between.</h2>
+        <p class="lead__deck">A product engineer who started in retrieval-augmented generation
+          research and now builds AI-native consumer software end to end — from vector search
+          reliability down to the eight pixels of padding.</p>
+        <div class="lead__byline">
+          <span>By Jaiditya Nair</span>
+          <span>Product Engineer, Shoppin&#39;</span>
+          <span class="mono">Dec 2025 — Present</span>
+        </div>
+        <div class="lead__body">
+          <p>I build AI-powered consumer products, and I don&#39;t stop at the API boundary.
+            I came to this from the research side, publishing a Springer paper on a
+            retrieval-augmented generation framework for code synthesis, then spent two
+            internships putting local language models to work on real document and identity
+            problems.</p>
+          <p>Today I&#39;m a product engineer at Shoppin&#39;, a fashion discovery platform where
+            you can search a garment from a photo, generate outfits with an AI stylist, and try
+            clothes on virtually. I joined as an intern and was converted to full-time.</p>
+          <p>There I&#39;ve shipped across six services in five languages: vector search
+            reliability and async generation flows in Python, commerce APIs in Node, an
+            LLM-based product data pipeline, and the mobile app and web storefront that sit on
+            top of them.</p>
+          <p>The thread through all of it is one problem at increasing scale — get reliable
+            structure out of a probabilistic model, then build something people can trust on top
+            of it. The difference now is that when it&#39;s wrong, someone&#39;s shopping
+            experience breaks.</p>
+        </div>
+      </article>
+
+      <aside class="figures">
+        <p class="figures__cap">The Figures — Eight Months</p>
+        <dl>
+          <div><dt>Services shipped to</dt><dd><b>6</b></dd></div>
+          <div><dt>Languages</dt><dd>5</dd></div>
+          <div><dt>Runtimes</dt><dd>4</dd></div>
+          <div><dt>Platforms</dt><dd class="t">iOS · Android · Web</dd></div>
+          <div><dt>Peer-reviewed papers</dt><dd><b>1</b></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =================== THE ARC =================== -->
+  <section class="dept reveal" id="arc">
+    <div class="dept__head">
+      <h2 class="dept__name">The Arc</h2>
+      <p class="dept__note">Same problem, four scales</p>
+    </div>
+    <p style="max-width:70ch;color:var(--ink-soft);margin-bottom:20px">
+      The thing worth noticing in the timeline is that I was building LLM systems
+      <em>before it was my job</em>, and everything since has been the same interest at
+      increasing scale.
+    </p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>When</th><th>What</th><th>The same idea, bigger</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="yr">2023</td>
+            <td class="what">Reverse proxies, virtual hosting, SAML auth endpoints</td>
+            <td class="echo">Production is a different discipline from working code</td>
+          </tr>
+          <tr>
+            <td class="yr">2024–25</td>
+            <td class="what">RAG framework for code synthesis → <strong>Springer publication</strong></td>
+            <td class="echo">Structured, schema-validated output from language models</td>
+          </tr>
+          <tr>
+            <td class="yr">Early 2025</td>
+            <td class="what">Résumé and email parsing with local models via Ollama</td>
+            <td class="echo">Unstructured text into clean, queryable JSON</td>
+          </tr>
+          <tr>
+            <td class="yr">Mid 2025</td>
+            <td class="what">LLM name-matching for land-document identity resolution</td>
+            <td class="echo">LLMs as a correctness-critical component, not a demo</td>
+          </tr>
+          <tr>
+            <td class="yr">Dec 2025 →</td>
+            <td class="what">Production AI product engineering at Shoppin&#39;, intern → full-time</td>
+            <td class="echo">All of it, plus users, latency budgets and a live catalogue</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =================== DISPATCHES =================== -->
+  <section class="dept" id="dispatches">
+    <div class="dept__head">
+      <h2 class="dept__name">Dispatches</h2>
+      <p class="dept__note">Six from the field · what I built, and why that way</p>
+    </div>
+
+    <!-- 1 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">01</span>
+          <div class="dispatch__tags">
+            <span class="tag">React Native</span><span class="tag">Codemod</span>
+            <span class="tag">211 files</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">A theme that was a build-time constant becomes a switch you can flip.</h3>
+          <p class="dispatch__deck">Migrating 180 files by hand is a month of merge conflicts.
+            Migrating them with a codemod is a diff you can actually review.</p>
+          <div class="dispatch__body">
+            <p>The app&#39;s theme was a compile-time boolean. I turned it into a live user setting
+              that switches instantly and persists across relaunches: a React context exposing both
+              token sets at runtime, a <strong>useThemedStyles</strong> hook so stylesheets recompute
+              on change, and MMKV for persistence.</p>
+            <div class="why">
+              <b>Why this way</b>
+              I mirrored the existing internationalisation pattern rather than inventing a new one,
+              so the next engineer already knew how it worked. And rather than hand-edit ~180 files,
+              I wrote a deterministic codemod and kept the old mutable export alive as a
+              compatibility shim — which made an enormous mechanical diff mechanically verifiable,
+              let unmigrated screens keep compiling, and let the migration land in one piece instead
+              of dragging across a dozen half-finished branches.
+            </div>
+            <p>The bug class it exposed was the real work: memoized render callbacks — list
+              <strong>renderItem</strong>, header components, tab bars — that closed over the theme
+              without declaring it as a dependency. They compile fine and look fine, then freeze on
+              the launch theme the instant a user toggles.</p>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>React context · MMKV · deterministic codemod · compatibility shim ·
+              gated on clean <em>tsc --noEmit</em> and zero react-hooks violations</span>
+              <br><span class="result">211 files migrated in one reviewable pass</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">02</span>
+          <div class="dispatch__tags">
+            <span class="tag">Auth</span><span class="tag">Offline</span>
+            <span class="tag">Keychain</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">The logout that healed itself before anyone could catch it.</h3>
+          <p class="dispatch__deck">A user reported being logged out at random. Not reproducible on
+            retry — because retrying online was what fixed it.</p>
+          <div class="dispatch__body">
+            <p>The cold-start auth gate decided logged-in-or-not from a legacy storage token. But the
+              newer token model keeps the durable session in the OS keychain, and bootstrap strips
+              the legacy token once a user migrates. With it gone, the gate silently fell through to
+              a <strong>network-dependent</strong> auto-login — which succeeds invisibly online and
+              fails offline.</p>
+            <p>I made the gate treat the keychain refresh token as proof of session, restored state
+              from a persisted short-lived access token so the app renders with no network at all,
+              refreshed in the background for fresh claims, and routed to login only on
+              <strong>terminal</strong> auth failure — revoked, expired, replayed — rather than on
+              any failure.</p>
+            <div class="why">
+              <b>Why it&#39;s worth telling</b>
+              The interesting part wasn&#39;t the fix, it was converting &ldquo;happens
+              sometimes&rdquo; into a deterministic repro: launch online once, enable airplane mode,
+              cold start. Intermittent bugs that heal themselves are the ones that stay open for
+              months. The fix also closed the same hole on Android, which never had the auto-login
+              fallback at all.
+            </div>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>OS keychain · JWT · request interceptor mints a bearer from the refresh token,
+              so the first request after reconnect isn&#39;t anonymous and doesn&#39;t just move the
+              logout to reconnect time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">03</span>
+          <div class="dispatch__tags">
+            <span class="tag">Python</span><span class="tag">Media</span>
+            <span class="tag">Latency</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">Ten seconds to three, by reading a field we were throwing away.</h3>
+          <p class="dispatch__deck">The upstream API had been returning CDN URLs the whole time.
+            We were discarding them and paying proxies to fetch the same bytes.</p>
+          <div class="dispatch__body">
+            <p>Video acquisition ran everything through a generic downloader behind rotating
+              proxies. I implemented CDN-first download with automatic fallback. Measured across a
+              test set: 20 of 20 successful, at roughly <strong>2.9 seconds average against 10–15
+              seconds</strong>, with no proxy cost on the happy path.</p>
+            <div class="why">
+              <b>Why the fallback is selective — this is the actual engineering</b>
+              Expired URLs, HTTP errors and network timeouts fall back to the old path, because
+              those are transport failures and a second attempt might work. But size and quality
+              rejections <em>do not</em> fall back, because it&#39;s the same content and it will
+              fail identically. A blanket fallback would have doubled the work on every legitimate
+              rejection and quietly erased the entire speed win.
+            </div>
+            <p>The same instinct runs through the media pipeline: magic-byte and container-header
+              validation during streaming download, header checks before handing a file to OpenCV,
+              playlist pre-checks before spawning a transcode. An invalid file passed to a frame
+              extractor doesn&#39;t raise cleanly — it crashes, hangs, or returns a
+              plausible-looking empty result three stages downstream.</p>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>httpx · yt-dlp fallback path · ffmpeg · OpenCV · S3 · MP4 ftyp validation</span>
+              <br><span class="result">10–15s → 2.9s · 20/20 success</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">04</span>
+          <div class="dispatch__tags">
+            <span class="tag">Next.js</span><span class="tag">SSR</span>
+            <span class="tag">SEO</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">Crawlers were seeing a storefront with no navigation at all.</h3>
+          <p class="dispatch__deck">One hook, in one component, was deleting the entire global header
+            from the server-rendered HTML.</p>
+          <div class="dispatch__body">
+            <p>The global header called <strong>useSearchParams()</strong>. In the App Router that
+              forces the enclosing Suspense boundary to emit its null fallback during server
+              rendering — so the header only existed after client hydration, and was entirely absent
+              with JavaScript disabled.</p>
+            <p>I dropped the hook and read the query fallback through
+              <strong>useSyncExternalStore</strong> with an empty server snapshot so the full header
+              renders server-side, unwrapped it from Suspense, gave it semantic
+              <strong>nav aria-label</strong> structure, and made mobile links hide via CSS instead
+              of unmounting so they stay in the server HTML.</p>
+            <div class="why">
+              <b>Why a native element beat a React one</b>
+              The support and policy menu was a JavaScript-only React modal, so I rebuilt it as a
+              native <em>&lt;details&gt;</em> disclosure with real anchor tags. Every policy
+              destination is now a crawlable link that works with scripting disabled, at zero
+              JavaScript cost. Reaching for the HTML element instead of the state machine was the
+              entire point.
+            </div>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>Next.js App Router · RSC/SSR · useSyncExternalStore ·
+              progressive enhancement · verified by curling the HTML and by loading with JS off</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">05</span>
+          <div class="dispatch__tags">
+            <span class="tag">FastAPI</span><span class="tag">asyncio</span>
+            <span class="tag">Redis lock</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">Who owns the lock when the request has already returned?</h3>
+          <p class="dispatch__deck">Making AI image generation asynchronous meant the handler
+            finishes while the work is still running — and it was releasing the lock on its way out.</p>
+          <div class="dispatch__body">
+            <p>The AI chat generated images synchronously, blocking a request for around ten seconds.
+              I added an opt-in flag that returns the queued assistant message immediately and moves
+              generation to a background task, plus a long-poll endpoint that waits on an in-process
+              event with a database poll as a restart-safe fallback.</p>
+            <p>The Redis lock guarding generation per conversation was released in the handler&#39;s
+              <strong>finally</strong> block. In the async path that frees it early. I transferred
+              lock <strong>ownership</strong> to the background task through a mutable state handle,
+              made the handler skip release when ownership had moved, and extended the TTL to give
+              the background work headroom.</p>
+            <div class="why">
+              <b>Why opt-in rather than a rewrite</b>
+              There are older app versions in the field that will never update. The flag defaults to
+              off, text prompts stay synchronous regardless, the new response field is optional, and
+              the new route is purely additive — so old clients get today&#39;s behaviour byte for
+              byte. Shipping into a mobile app means you don&#39;t get to choose when your clients
+              upgrade.
+            </div>
+            <p>On the client I built the other half: a purpose-built &ldquo;creating image&rdquo;
+              loader with a cycling phrase animation. A ten-second generic spinner reads as
+              <em>broken</em>; a loader that names what&#39;s happening reads as <em>working</em>.
+              Identical wait, completely different product.</p>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>FastAPI · asyncio.Event with DB-poll fallback · Redis distributed lock ·
+              long-polling with 504-on-timeout so the client re-calls</span>
+              <br><span class="result">8 new route tests · 374 existing tests green</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="dispatch reveal">
+      <div class="dispatch__grid">
+        <div class="dispatch__slug">
+          <span class="dispatch__no mono">06</span>
+          <div class="dispatch__tags">
+            <span class="tag">Gemini</span><span class="tag">Pydantic</span>
+            <span class="tag">Research → prod</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="dispatch__hed">The paper and the pipeline are the same idea, four years apart.</h3>
+          <p class="dispatch__deck">Schema-validated output, retrieval as a correctness mechanism,
+            structured parsing over free-form text. Once a publication; now a live catalogue.</p>
+          <div class="dispatch__body">
+            <p>Product data is extracted from arbitrary retailer HTML using Gemini against a Pydantic
+              schema, alongside vendor APIs and structured JSON-LD where sites provide it. I moved
+              extraction to <strong>JSON mode</strong>, because free-form responses occasionally came
+              back malformed and there is no good way to salvage those at scale.</p>
+            <div class="why">
+              <b>Why every failure mode needs a bounded outcome</b>
+              I designed progressive HTML truncation on token-limit retry, so an oversized page
+              degrades toward a partial answer instead of failing outright — and cut retry attempts
+              where retries were provably not helping, because a retry that can&#39;t succeed is just
+              latency and cost. LLM extraction is only production-viable if every failure mode has a
+              defined, bounded result.
+            </div>
+            <p>Threading a currency field end to end sounds trivial and wasn&#39;t: extraction
+              schema, both HTML and screenshot parser prompts, structured storefront JSON,
+              per-marketplace paths, then extractor, service layer, Redis cache, database, and
+              downstream events, with ISO 4217 validation throughout. A price without a currency
+              isn&#39;t data, it&#39;s a number — and a partially-threaded field is
+              <strong>worse</strong> than no field, because it produces confidently wrong prices.</p>
+            <div class="tech">
+              <b>Technical note</b>
+              <span>Gemini structured output · Pydantic · Playwright · BeautifulSoup ·
+              threshold-based price comparison to kill false &ldquo;price changed&rdquo; events</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- =================== SHOOTING GALLERY =================== -->
+  <section class="dept reveal" id="range">
+    <div class="dept__head">
+      <h2 class="dept__name">The Shooting Gallery</h2>
+      <p class="dept__note">Ten outlaws · every one of them real</p>
+    </div>
+
+    <div class="wanted">
+      <p class="wanted__office">Sheriff&#39;s Office &nbsp;·&nbsp; Territory of Production</p>
+      <h3 class="wanted__word">Wanted</h3>
+      <p class="wanted__alive">Dead or Alive</p>
+      <hr class="wanted__rule">
+      <p class="wanted__charge">For crimes against uptime, data integrity and the
+        patience of users. Every outlaw below was <b>caught and hanged in a real
+        codebase</b> — the bounty is what it cost to let it run loose. Take aim
+        and collect.</p>
+
+      <div class="range">
+        <div class="range__stage">
+        <canvas id="gallery" width="800" height="450"
+          role="application" tabindex="0"
+          aria-label="Shooting gallery. Bugs pop up from behind cover; click or tap to fire. Press keys 1 through 5 to fire at a hideout, R to reload."></canvas>
+
+        <div class="range__veil" id="veil">
+          <p class="rating" id="veilKick">Sheriff&#39;s Notice</p>
+          <h3 id="veilHed">Ten bugs at large</h3>
+          <p id="veilBody">Thirty seconds. Six shots to a cylinder. Click a bug to
+            collect its bounty — miss, and you put a hole in the poster.</p>
+          <p class="take" id="veilTake" hidden>$0</p>
+          <button class="range__btn" type="button" id="startBtn">Draw</button>
+        </div>
+        </div>
+
+        <div class="range__hud">
+          <div class="hudblock hudblock--bounty">
+            <span>Bounty</span><b id="scoreOut">$0</b>
+          </div>
+          <div class="hudblock">
+            <span>Caught</span><b id="caughtOut">0 / 0</b>
+          </div>
+          <div class="cyl" id="cyl" title="Cylinder — six shots, then reload" aria-hidden="true">
+            <span class="cyl__hub"></span>
+          </div>
+          <div class="hudblock" style="flex:1;min-width:120px">
+            <span id="fuseLabel">Time — 30s</span>
+            <div class="fuse"><i id="fuseFill"></i></div>
+          </div>
+          <button class="range__btn range__btn--ghost" type="button" id="reloadBtn">Reload</button>
+        </div>
+
+        <div class="range__wire" aria-live="polite">
+          <p id="wireOut">No arrests yet. The cylinder is loaded.</p>
+        </div>
+      </div>
+
+      <p class="wanted__foot">By order of the undersigned &nbsp;·&nbsp; J. Nair, Product Engineer</p>
+    </div>
+  </section>
+
+  <!-- =================== LEDGER =================== -->
+  <section class="dept" id="ledger">
+    <div class="dept__head">
+      <h2 class="dept__name">The Ledger</h2>
+      <p class="dept__note">Posts held, in reverse order</p>
+    </div>
+
+    <div class="post reveal">
+      <p class="post__when">Dec 2025 —<br>Present<br><span style="color:var(--stamp)">Gurugram</span></p>
+      <div>
+        <h3 class="post__role">Product Engineer</h3>
+        <p class="post__org">Shoppin&#39; <i>· intern → full-time</i></p>
+        <p>AI fashion discovery: search a garment from a photo, generate outfits with an AI
+          stylist, try clothes on virtually. Shipped across six services — the Python AI backend,
+          a Node commerce API, an LLM data pipeline, the React Native app, and the Next.js
+          storefront.</p>
+        <h4>Mobile — React Native &amp; Expo</h4>
+        <ul>
+          <li>Runtime light/dark appearance toggle across the app, migrating 200+ files with a
+            codemod and a compatibility shim.</li>
+          <li>A try-on gallery inside the profile on FlashList v2 masonry, with header-coordinated
+            scroll and its own selection, share and delete flows.</li>
+          <li>The Imagine AI chat surface: like/dislike reactions on generated images, an in-chat
+            premium CTA when quota runs out, an iOS-style typing bubble, and the
+            &ldquo;creating image&rdquo; loader for async generation.</li>
+          <li>Shipped the same codebase as a website for a period — around forty cross-platform
+            fixes: native browser share sheets, country-flag emoji and scrollbars on Windows,
+            iOS Safari keyboard shift on bottom sheets, cache clearing on account switch.</li>
+          <li>Cut onboarding from six screens to three, removing roughly 2,000 lines, and tagged
+            referral and invite links so shared-link acquisition became measurable.</li>
+        </ul>
+
+        <h4>Web — Next.js &amp; React 19</h4>
+        <ul>
+          <li>Colour and style variant selector on the product page: switching is presentational
+            via <em>history.replaceState</em>, so browsing colourways never refetches — while
+            add-to-bag binds to the selected variant across all three sticky CTAs.</li>
+          <li>SEO-friendly, JS-free global navigation, rebuilt to render server-side and work with
+            scripting disabled.</li>
+          <li>A canvas design studio: stage zoom and pan clipped to the product card, selection
+            chrome counter-scaled to stay a constant screen size, and background removal with
+            per-layer cutout caching.</li>
+          <li>The home &ldquo;Trendin&rdquo; circle: front/back paging on CSS scroll-snap, a
+            debounced desktop hover preview, inline colour swatches, and reactive gender gating so
+            the URL stays canonical.</li>
+          <li>Conversion work through cart and checkout: guest payment details moved into a bottom
+            sheet, remove-from-cart reframed as save-for-later, a rebalanced buy-now / add-to-bag
+            split, refund and support entry points on orders.</li>
+          <li>Feed quality: a masonry append-shift fix, shimmer skipped when an image is already
+            cached, and toast deduplication instead of stacking.</li>
+        </ul>
+
+        <h4>Backend, AI &amp; data</h4>
+        <ul>
+          <li>Built an AI image-to-video pipeline on an async submit-and-poll provider, with rate
+            limiting, retry and timeout policy, audio handling and S3 fallback uploads.</li>
+          <li>Closed security gaps: parameterised queries, SSRF-safe URL validation before
+            server-side fetch, container validation on ingested media, structured failure tracking.</li>
+          <li>Hardened vector search over gRPC — keepalive, GC-safe channel lifetime, stale
+            connection handling — and fixed embedding hash and cache-key mismatches causing silent
+            misses.</li>
+          <li>Turned eight silent cron jobs into a reporting surface, delivered on success, early
+            return <em>and</em> failure.</li>
+          <li>Built a creator-bounty platform end to end: task publishing, submissions, review and
+            approval workflows, admin tooling.</li>
+        </ul>
+        <div class="why">
+          <b>The decision I&#39;m most pleased with</b>
+          A curated feed endpoint reads through a Redis fast path with a raw-SQL fallback, so a cold
+          cache degrades to slower-but-right instead of empty. And the query uses a product-only
+          column selection, so buyer phone, email and address are never fetched at all — not
+          filtered downstream, never loaded. PII you don&#39;t select cannot leak through a logging
+          change, a serialiser bug, or a refactor by someone who doesn&#39;t know the constraint
+          exists.
+        </div>
+      </div>
+    </div>
+
+    <div class="post reveal">
+      <p class="post__when">May 2025 —<br>Aug 2025<br><span style="color:var(--stamp)">Pune</span></p>
+      <div>
+        <h3 class="post__role">Data Science Intern</h3>
+        <p class="post__org">Advarisk</p>
+        <p>Built an LLM-based name-matching model to automate land-document verification, raising
+          accuracy in identity resolution.</p>
+        <div class="why">
+          <b>Why it&#39;s harder than string similarity</b>
+          Indian land records carry the same person&#39;s name across decades of documents with
+          transliteration variance, inconsistent initials, honorifics, and patronymics in different
+          positions. Edit distance scores a genuine match and a genuine mismatch the same. A language
+          model can reason about <em>why</em> two strings might denote one person — and the
+          engineering around it exists to refuse to let that reasoning go unvalidated, because a
+          false match in a land-title chain is a legal problem, not a metrics problem.
+        </div>
+      </div>
+    </div>
+
+    <div class="post reveal">
+      <p class="post__when">Jan 2025 —<br>Apr 2025<br><span style="color:var(--stamp)">Jaipur</span></p>
+      <div>
+        <h3 class="post__role">Business Intelligence Analyst</h3>
+        <p class="post__org">Abacus Consultants</p>
+        <p>Designed the process pipeline for a data-driven recruitment CRM, and built the LLM tooling
+          that fed it.</p>
+        <ul>
+          <li>A résumé parser on open-source models served locally via Ollama.</li>
+          <li>Fine-tuned models converting unstructured documents into clean, searchable JSON.</li>
+          <li>An automated extractor pulling candidate details from email bodies and attachments,
+            removing most manual data entry.</li>
+        </ul>
+        <div class="why">
+          <b>Why local models</b>
+          Résumés are personal data belonging to third parties who never consented to a third-party
+          API call. Running open-source models on our own infrastructure made the privacy question
+          disappear instead of needing to be managed. That constraint drove the whole architecture —
+          and it&#39;s the same instinct that later became &ldquo;don&#39;t select the PII column in
+          the first place&rdquo;.
+        </div>
+      </div>
+    </div>
+
+    <div class="post reveal">
+      <p class="post__when">May 2023 —<br>Jul 2023<br><span style="color:var(--stamp)">Pune</span></p>
+      <div>
+        <h3 class="post__role">Software Engineer Intern</h3>
+        <p class="post__org">miniOrange Inc. <i>· reverse proxy team</i></p>
+        <ul>
+          <li>Engineered reverse proxies for 15+ sites using Apache, Node.js and Go.</li>
+          <li>Virtual hosting and proxying for 5+ websites, with IP restriction, rate limiting, CORS
+            policy and URL substitution.</li>
+          <li>Designed and deployed API endpoints serving SAML authentication data.</li>
+          <li>Python migration scripts against live records; improved test reliability with MongoDB
+            dumps.</li>
+        </ul>
+        <div class="why">
+          <b>What it taught me</b>
+          Rate limiting, CORS, header rewriting and auth flows are abstract until you&#39;ve watched
+          one misconfigured directive take a site down. Everything I now do around retry policy,
+          timeouts and request-boundary validation traces back here.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== STACK =================== -->
+  <section class="dept reveal" id="stack">
+    <div class="dept__head">
+      <h2 class="dept__name">Stack Index</h2>
+      <p class="dept__note">Things actually shipped with</p>
+    </div>
+    <div class="index">
+      <div class="index__grp">
+        <h3>Languages</h3>
+        <p>TypeScript · Python · JavaScript · SQL · Go <em>(exposure)</em> · Bash</p>
+      </div>
+      <div class="index__grp">
+        <h3>Mobile</h3>
+        <p>React Native · Expo · Expo Router · FlashList v2 · Reanimated · Gorhom Bottom Sheet ·
+          TanStack Query · Redux Toolkit · MMKV · Firebase · Stripe · CodePush · React Native Web</p>
+      </div>
+      <div class="index__grp">
+        <h3>Web</h3>
+        <p>Next.js <em>(App Router, SSR/RSC)</em> · React 19 · Tailwind CSS · TanStack Query ·
+          Redux Toolkit · Auth0 · Stripe.js · Motion · i18next · technical SEO</p>
+      </div>
+      <div class="index__grp">
+        <h3>Backend</h3>
+        <p>FastAPI · asyncio · Node.js · Express · Prisma · PostgreSQL · MongoDB · Redis · gRPC ·
+          httpx · REST design · long-polling · distributed locking · Apache</p>
+      </div>
+      <div class="index__grp">
+        <h3>AI &amp; ML</h3>
+        <p>Gemini <em>(structured output)</em> · OpenAI · fal.ai · Ollama <em>(local inference,
+          fine-tuning)</em> · LangChain · LlamaIndex · HuggingFace · PyTorch · TensorFlow ·
+          RAG pipelines · embeddings &amp; ANN search · Milvus / Zilliz · YOLOv8 · ByteTrack</p>
+      </div>
+      <div class="index__grp">
+        <h3>Data &amp; Scraping</h3>
+        <p>Playwright · BeautifulSoup · proxy rotation · yt-dlp · ffmpeg · OpenCV · AWS S3 ·
+          BigQuery · schema normalisation · deduplication · live price refresh</p>
+      </div>
+      <div class="index__grp">
+        <h3>Infra &amp; Observability</h3>
+        <p>Docker · Kubernetes · Jenkins · GitHub Actions · Sentry · PostHog · WebEngage ·
+          pytest · Jest · AI-assisted code review pipelines</p>
+      </div>
+      <div class="index__grp">
+        <h3>Practice</h3>
+        <p>Git · JIRA · Agile · SDLC &amp; CI/CD · specification writing ·
+          security review <em>(SQLi, SSRF, PII minimisation)</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== RECORD =================== -->
+  <section class="dept reveal" id="record">
+    <div class="dept__head">
+      <h2 class="dept__name">The Record</h2>
+      <p class="dept__note">Published, built, studied</p>
+    </div>
+    <div class="record">
+      <div>
+        <div class="card card--stamp">
+          <p class="eyebrow eyebrow--stamp" style="margin-bottom:8px">Publication</p>
+          <h3>From Prompt to Programs: A RAG-Based Framework for Code Synthesis</h3>
+          <p class="meta">Springer · 2025 · peer-reviewed</p>
+          <p>Retrieval as a grounding mechanism for code generation, with structured validation of
+            model output. The framework behind Agentic-Coder, and the root of everything I now do in
+            production with language models.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">Project</p>
+          <h3>Agentic-Coder</h3>
+          <p class="meta">Jun 2024 — present · llama_index · Ollama · Pydantic</p>
+          <p>An AI agent generating Python from natural language through a retrieval-augmented
+            pipeline. llama_index for indexing and query routing, Mistral and CodeLlama served via
+            Ollama, Pydantic validating structured output.</p>
+          <p>A model asked to write code cold will invent APIs. Retrieving the relevant documentation
+            first constrains it to interfaces that <em>exist</em>. Query routing matters because
+            retrieving from the wrong corpus is worse than retrieving nothing, and validation matters
+            because an agent&#39;s output has to be machine-consumable, not merely plausible.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">Project</p>
+          <h3>Track and Count Objects with YOLOv8</h3>
+          <p class="meta">Apr 2023 · ByteTrack · Supervision</p>
+          <p>Vehicle detection at 40–155 FPS, multi-object tracking at 76.6 MOTA, with virtual
+            line-crossing counters over 3–5 minute videos.</p>
+          <p>Detection answers &ldquo;is there a car in this frame&rdquo;. Counting requires knowing
+            it&#39;s the <em>same</em> car across frames through occlusion and re-entry, otherwise
+            one vehicle becomes thirty. Line-crossing counters are the honest way to measure it,
+            because they force you to commit to identity over time.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">Education</p>
+          <h3>B.Tech (Hons.), Computer Science &amp; Engineering</h3>
+          <p class="meta">Manipal University Jaipur · 2021–2025 · IoT &amp; Information Security</p>
+          <p>St Xavier&#39;s Sr. Sec. School, Jaipur · 2021</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">Certification</p>
+          <h3>Machine Learning Specialization</h3>
+          <p class="meta">Supervised learning · advanced algorithms · unsupervised, recommenders
+            &amp; reinforcement learning</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">Certification</p>
+          <h3>LLMOps</h3>
+          <p class="meta">DeepLearning.AI · BigQuery · Kubeflow · Pipelines</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:8px">How I work</p>
+          <h3>Four habits</h3>
+          <ul>
+            <li><b>Debug from telemetry, not guesses.</b> The best fixes start at an error count and
+              end two layers below where the error surfaced.</li>
+            <li><b>Assume the installed client can&#39;t break.</b> Opt-in flags, additive fields,
+              correctness fallbacks. Compatibility reasoning comes before implementation.</li>
+            <li><b>Own features across the boundary.</b> Endpoint, app screen and web screen, then
+              iterate on all three in production.</li>
+            <li><b>Care about the last ten percent.</b> Counter-scaled handles, deduplicated toasts,
+              no shimmer for a cached image.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CONTACT =================== -->
+  <section class="contact reveal" id="contact">
+    <div>
+      <p class="eyebrow eyebrow--stamp" style="margin-bottom:12px">Correspondence</p>
+      <h2 class="contact__hed">Put it in writing.</h2>
+      <p>Open to product engineering work where the job is the whole feature — the query, the
+        endpoint, and the screen. I reply to everything that isn&#39;t a template.</p>
+    </div>
+    <div class="wires">
+      <a class="wire" href="mailto:jaidityanair10@gmail.com">
+        <span>Email</span><b>jaidityanair10@gmail.com</b>
+      </a>
+      <a class="wire" href="tel:+919799634534">
+        <span>Telephone</span><b>+91 97996 34534</b>
+      </a>
+      <a class="wire" href="https://github.com/Jaiditya11" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span><b>github.com/Jaiditya11</b>
+      </a>
+      <a class="wire" href="https://www.linkedin.com/in/jaiditya-nair" target="_blank" rel="noopener noreferrer">
+        <span>LinkedIn</span><b>Jaiditya Nair</b>
+      </a>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <p>Set in Iowan Old Style and Franklin-adjacent gothic, with figures in monospace.
+      Printed in two editions: day and night.</p>
+    <p class="mono">© 2026 Jaiditya Nair · Gurugram, India</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var day=document.getElementById('dayBtn');
+  var night=document.getElementById('nightBtn');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function mark(){
+    var explicit=root.getAttribute('data-theme');
+    var dark=explicit?explicit==='dark'
+      :window.matchMedia('(prefers-color-scheme: dark)').matches;
+    day.setAttribute('aria-pressed',String(!dark));
+    night.setAttribute('aria-pressed',String(dark));
+  }
+  // Changing edition runs a fresh plate across the page before the ink swaps.
+  function set(mode){
+    if(root.getAttribute('data-theme')!==mode&&!reduced.matches){
+      var plate=document.createElement('div');
+      plate.className='plate';
+      document.body.appendChild(plate);
+      plate.addEventListener('animationend',function(){plate.remove();});
+      setTimeout(function(){if(plate.isConnected)plate.remove();},1200);
+      if(window.SND)window.SND.ding();
+    }
+    root.setAttribute('data-theme',mode);
+    try{localStorage.setItem('edition',mode);}catch(e){}
+    mark();
+  }
+  try{
+    var saved=localStorage.getItem('edition');
+    if(saved==='dark'||saved==='light'){root.setAttribute('data-theme',saved);}
+  }catch(e){}
+  mark();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',mark);
+  day.addEventListener('click',function(){set('light');});
+  night.addEventListener('click',function(){set('dark');});
+
+  // Stagger the nav strip in behind the masthead.
+  Array.prototype.forEach.call(document.querySelectorAll('.nav__in>*'),
+    function(n,i){n.style.setProperty('--i',i);});
+
+  // Scroll reveal — sheets coming off the press, then holding still.
+  var items=document.querySelectorAll('.reveal,.dept__head');
+  if(!('IntersectionObserver' in window)||reduced.matches){
+    Array.prototype.forEach.call(items,function(n){n.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    Array.prototype.forEach.call(items,function(n){io.observe(n);});
+  }
+
+  // The nav strip casts a shadow once it's holding position.
+  var nav=document.querySelector('.nav');
+  var sentinel=document.querySelector('.masthead');
+
+  // Keep --navh honest — the strip grows taller when its links wrap on narrow
+  // screens, and a stale value would leave anchor jumps clipped again.
+  function measureNav(){
+    if(!nav)return;
+    root.style.setProperty('--navh',Math.round(nav.getBoundingClientRect().height)+'px');
+  }
+  measureNav();
+  window.addEventListener('resize',measureNav);
+  if(nav&&'ResizeObserver' in window)new ResizeObserver(measureNav).observe(nav);
+
+  if(nav&&sentinel&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      nav.classList.toggle('is-stuck',!e[0].isIntersecting);
+    },{threshold:0}).observe(sentinel);
+  }
+
+  // THE RICOCHET — every click punches a hole and throws sparks.
+  // Skipped on text selection, and inside the range where the game
+  // draws its own hits.
+  document.addEventListener('pointerdown',function(e){
+    if(reduced.matches||e.button!==0)return;
+    if(e.target.closest&&e.target.closest('.range'))return;
+    var sel=window.getSelection();
+    if(sel&&String(sel).length)return;
+    var s=document.createElement('span');
+    s.className='shot';
+    s.setAttribute('aria-hidden','true');
+    s.style.left=e.clientX+'px';
+    s.style.top=e.clientY+'px';
+    s.appendChild(document.createElement('u'));
+    for(var i=0;i<7;i++){
+      var b=document.createElement('b');
+      b.style.setProperty('--a',(i*(360/7)+Math.random()*20).toFixed(1)+'deg');
+      s.appendChild(b);
+    }
+    document.body.appendChild(s);
+    if(window.SND)window.SND.click();
+    setTimeout(function(){if(s.isConnected)s.remove();},960);
+  },{passive:true});
+})();
+
+/* ================================================================
+   THE SHOOTING GALLERY
+   Ten outlaws, each one a bug actually caught in production. The
+   bounty is the cost of letting it run loose; the crime is what it
+   did. Drawn on canvas in a fixed 800x450 space and scaled to fit,
+   so all game maths stays resolution-independent.
+   ================================================================ */
+(function(){
+  var cv=document.getElementById('gallery');
+  if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');
+  var W=800,H=450;
+
+  var el={
+    score:document.getElementById('scoreOut'),
+    caught:document.getElementById('caughtOut'),
+    cyl:document.getElementById('cyl'),
+    fuse:document.getElementById('fuseFill'),
+    fuseLabel:document.getElementById('fuseLabel'),
+    reload:document.getElementById('reloadBtn'),
+    start:document.getElementById('startBtn'),
+    veil:document.getElementById('veil'),
+    veilKick:document.getElementById('veilKick'),
+    veilHed:document.getElementById('veilHed'),
+    veilBody:document.getElementById('veilBody'),
+    veilTake:document.getElementById('veilTake'),
+    wire:document.getElementById('wireOut')
+  };
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* --- the most wanted ------------------------------------------------ */
+  var OUTLAWS=[
+    {n:'STALE CLOSURE',   b:150,c:'Froze on the launch theme. Memoized the styles, forgot the dependency.'},
+    {n:'GHOST LOGOUT',    b:250,c:'Signed users out on a cold start with no network, then healed before anyone could catch it.'},
+    {n:'SILENT CACHE MISS',b:125,c:'Wrote the key normalised and read it raw. Never once hit, never once errored.'},
+    {n:'LEAKED POOL',     b:100,c:'Seven HTTP clients left their connections open on every single deploy.'},
+    {n:'COLLECTED CHANNEL',b:200,c:'Let the garbage collector close a gRPC channel that live coroutines were still using.'},
+    {n:'REPLAYED CODE',   b:175,c:'Handed back a stale OAuth code after reconnect and called it a 500.'},
+    {n:'UNBOUNDED FETCH', b:150,c:'Pulled seven times the video it was asked for, then threw the surplus away.'},
+    {n:'MALFORMED JSON',  b:125,c:'Free-form model output that no downstream parser could salvage.'},
+    {n:'PHANTOM PRICE',   b:100,c:'Cried "price changed" over sub-unit rounding jitter until nobody trusted the alerts.'},
+    {n:'INVISIBLE HEADER',b:175,c:'One hook forced a Suspense fallback and deleted the whole nav from the server HTML.'}
+  ];
+
+  /* --- hideouts: where they pop up from, and what they hide behind ---- */
+  var SLOTS=[
+    {x:118,y:352,k:'barrel'},
+    {x:288,y:316,k:'rock'},
+    {x:442,y:368,k:'crate'},
+    {x:596,y:318,k:'cactus'},
+    {x:712,y:350,k:'barrel'}
+  ];
+
+  var ROUND=30, CHAMBERS=6;
+  var P={},state='idle',t0=0,left=ROUND,score=0,hits=0,shots=0,
+      ammo=CHAMBERS,reloading=0,shake=0,spin=0,
+      holes=[],bits=[],notes=[],live=[],nextPop=0,raf=0,visible=true;
+
+  function palette(){
+    var s=getComputedStyle(document.documentElement);
+    function g(n,f){var v=s.getPropertyValue(n).trim();return v||f;}
+    P={sky1:g('--g-sky1','#bcd8e4'),sky2:g('--g-sky2','#f0dfbe'),
+       sand:g('--g-sand','#d3ad7c'),sand2:g('--g-sand2','#bd9464'),
+       mesa:g('--g-mesa','#9a755a'),mesa2:g('--g-mesa2','#7d5a44'),
+       prop:g('--g-prop','#6d4e36'),bug:g('--g-bug','#2d2317'),
+       bug2:g('--g-bug2','#a6382c'),ink:g('--poster-ink','#241c12'),
+       paper:g('--poster-bg','#e6d9bc')};
+  }
+  palette();
+  new MutationObserver(palette).observe(document.documentElement,
+    {attributes:true,attributeFilter:['data-theme']});
+  window.matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change',palette);
+
+  /* --- crisp backing store at any size ------------------------------- */
+  function fit(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=cv.clientWidth||800;
+    cv.width=Math.round(w*dpr);
+    cv.height=Math.round(w*dpr*H/W);
+    draw();
+  }
+  var fitTimer=0;
+  window.addEventListener('resize',function(){
+    clearTimeout(fitTimer);fitTimer=setTimeout(fit,140);
+  });
+
+  /* --- cylinder ------------------------------------------------------- */
+  var chambers=[];
+  (function buildCyl(){
+    for(var i=0;i<CHAMBERS;i++){
+      var c=document.createElement('i');
+      var a=(i/CHAMBERS)*Math.PI*2-Math.PI/2;
+      c.style.transform='translate('+(Math.cos(a)*14).toFixed(2)+'px,'+
+        (Math.sin(a)*14).toFixed(2)+'px)';
+      el.cyl.appendChild(c);chambers.push(c);
+    }
+  })();
+  function paintCyl(){
+    for(var i=0;i<CHAMBERS;i++)chambers[i].classList.toggle('spent',i>=ammo);
+    el.cyl.style.transform='rotate('+spin+'deg)';
+  }
+
+  /* --- drawing -------------------------------------------------------- */
+  function mesa(x,y,w,h,col){
+    ctx.fillStyle=col;ctx.beginPath();
+    ctx.moveTo(x,y+h);ctx.lineTo(x+w*.13,y+h*.22);ctx.lineTo(x+w*.34,y+h*.1);
+    ctx.lineTo(x+w*.68,y+h*.16);ctx.lineTo(x+w*.88,y+h*.42);ctx.lineTo(x+w,y+h);
+    ctx.closePath();ctx.fill();
+  }
+  function cover(s){
+    var x=s.x,y=s.y;ctx.fillStyle=P.prop;
+    if(s.k==='barrel'){
+      ctx.fillRect(x-27,y-4,54,58);
+      ctx.fillStyle='rgba(0,0,0,.22)';
+      ctx.fillRect(x-27,y+9,54,5);ctx.fillRect(x-27,y+36,54,5);
+    }else if(s.k==='rock'){
+      ctx.beginPath();ctx.moveTo(x-40,y+54);
+      ctx.quadraticCurveTo(x-34,y-6,x-2,y-4);
+      ctx.quadraticCurveTo(x+34,y-2,x+38,y+54);
+      ctx.closePath();ctx.fill();
+    }else if(s.k==='crate'){
+      ctx.fillRect(x-30,y-2,60,54);
+      ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(x-30,y-2);ctx.lineTo(x+30,y+52);
+      ctx.moveTo(x+30,y-2);ctx.lineTo(x-30,y+52);ctx.stroke();
+    }else{
+      ctx.fillRect(x-9,y-16,18,70);
+      ctx.fillRect(x-27,y+4,18,10);ctx.fillRect(x-27,y-20,10,30);
+      ctx.fillRect(x+9,y+14,17,10);ctx.fillRect(x+17,y-6,10,30);
+    }
+  }
+  function bug(o){
+    var s=SLOTS[o.slot];
+    var rise=o.up*46;                       // how far out of cover it has climbed
+    var x=s.x, y=s.y-2-rise;
+    ctx.save();
+    ctx.globalAlpha=Math.min(1,o.up*2.2);
+    // legs
+    ctx.strokeStyle=P.bug;ctx.lineWidth=3;ctx.lineCap='round';
+    for(var i=-1;i<2;i++){
+      var oy=y+i*7;
+      ctx.beginPath();ctx.moveTo(x-13,oy);ctx.lineTo(x-25,oy+i*4-3);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x+13,oy);ctx.lineTo(x+25,oy+i*4-3);ctx.stroke();
+    }
+    // antennae
+    ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(x-6,y-14);ctx.lineTo(x-13,y-26);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+6,y-14);ctx.lineTo(x+13,y-26);ctx.stroke();
+    // body + shell seam
+    ctx.fillStyle=P.bug;
+    ctx.beginPath();ctx.ellipse(x,y,17,19,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=P.bug2;
+    ctx.beginPath();ctx.ellipse(x,y+3,11,13,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=P.bug;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x,y+15);ctx.stroke();
+    // eyes
+    ctx.fillStyle='#f2ead6';
+    ctx.beginPath();ctx.arc(x-6,y-9,4.2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+6,y-9,4.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#17120b';
+    ctx.beginPath();ctx.arc(x-5.4,y-8.4,1.9,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+6.6,y-8.4,1.9,0,Math.PI*2);ctx.fill();
+    // name plate — a scrap of paper pinned above the outlaw
+    if(o.up>.72){
+      ctx.font='700 11px '+'ui-monospace,SFMono-Regular,Menlo,monospace';
+      var w=ctx.measureText(o.n).width+14;
+      ctx.globalAlpha=Math.min(1,(o.up-.72)*5);
+      ctx.fillStyle=P.paper;ctx.fillRect(x-w/2,y-50,w,17);
+      ctx.strokeStyle=P.ink;ctx.lineWidth=1;ctx.strokeRect(x-w/2,y-50,w,17);
+      ctx.fillStyle=P.ink;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(o.n,x,y-41);
+      ctx.fillStyle=P.bug2;ctx.font='700 10px ui-monospace,Menlo,monospace';
+      ctx.fillText('$'+o.b,x,y-57);
+    }
+    ctx.restore();
+    o.px=x;o.py=y;
+  }
+  function draw(){
+    var dpr=cv.width/W;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    ctx.save();
+    if(shake>0){
+      ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+    }
+    // sky
+    var g=ctx.createLinearGradient(0,0,0,H*.78);
+    g.addColorStop(0,P.sky1);g.addColorStop(1,P.sky2);
+    ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,H*.8);
+    // sun
+    ctx.fillStyle='rgba(255,238,190,.5)';
+    ctx.beginPath();ctx.arc(W*.78,H*.2,36,0,Math.PI*2);ctx.fill();
+    // mesas, far then near
+    mesa(-30,H*.30,300,110,P.mesa);
+    mesa(430,H*.26,330,128,P.mesa);
+    mesa(180,H*.40,300,96,P.mesa2);
+    // ground
+    ctx.fillStyle=P.sand;ctx.fillRect(-10,H*.66,W+20,H);
+    ctx.fillStyle=P.sand2;ctx.fillRect(-10,H*.66,W+20,7);
+    for(var i=0;i<26;i++){                       // scrub, deterministic
+      var sx=(i*137)%W, sy=H*.70+((i*71)%Math.round(H*.28));
+      ctx.fillStyle='rgba(0,0,0,.09)';
+      ctx.fillRect(sx,sy,8+(i%4)*4,2);
+    }
+    // outlaws behind, cover in front, so they rise from behind it
+    live.forEach(bug);
+    SLOTS.forEach(cover);
+    // ink splatter from a hit
+    bits.forEach(function(b){
+      ctx.globalAlpha=Math.max(0,b.life);
+      ctx.fillStyle=b.c;
+      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    // bullet holes you left in the poster
+    holes.forEach(function(h){
+      ctx.fillStyle='rgba(18,12,6,.82)';
+      ctx.beginPath();ctx.arc(h.x,h.y,5.5,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='rgba(18,12,6,.3)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(h.x,h.y,9,0,Math.PI*2);ctx.stroke();
+    });
+    // floating bounty notes
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    notes.forEach(function(n){
+      ctx.globalAlpha=Math.max(0,n.life);
+      ctx.font='700 20px ui-monospace,SFMono-Regular,Menlo,monospace';
+      ctx.fillStyle=n.miss?'rgba(30,20,10,.75)':P.bug2;
+      ctx.fillText(n.txt,n.x,n.y);
+    });
+    ctx.globalAlpha=1;
+    ctx.restore();
+  }
+
+  /* --- round flow ----------------------------------------------------- */
+  function hud(){
+    el.score.textContent='$'+score;
+    el.caught.textContent=hits+' / '+shots;
+    el.fuse.style.transform='scaleX('+Math.max(0,left/ROUND)+')';
+    el.fuseLabel.textContent='Time — '+Math.max(0,Math.ceil(left))+'s';
+    paintCyl();
+  }
+  function say(html){el.wire.innerHTML=html;}
+
+  function pop(){
+    var free=[];
+    for(var i=0;i<SLOTS.length;i++){
+      if(!live.some(function(o){return o.slot===i;}))free.push(i);
+    }
+    if(!free.length)return;
+    var slot=free[Math.floor(Math.random()*free.length)];
+    var o=OUTLAWS[Math.floor(Math.random()*OUTLAWS.length)];
+    live.push({slot:slot,n:o.n,b:o.b,c:o.c,up:0,phase:'rise',
+               hold:.95+Math.random()*.75,dead:false});
+  }
+
+  function fire(cx,cy,slotIdx){
+    if(state!=='play')return;
+    if(reloading>0)return;
+    if(ammo<=0){reloading=.85;say('<b>Click.</b> Empty cylinder — reloading.');
+      if(window.SND)window.SND.click();return;}
+    ammo--;shots++;spin+=60;shake=reduced.matches?0:7;
+    if(window.SND)window.SND.shot();
+    var got=null;
+    for(var i=0;i<live.length;i++){
+      var o=live[i];
+      if(o.dead||o.up<.35)continue;
+      if(slotIdx!=null){ if(o.slot===slotIdx){got=o;break;} }
+      else if(Math.hypot(cx-o.px,cy-o.py)<27){got=o;break;}
+    }
+    if(got){
+      got.dead=true;got.phase='drop';
+      hits++;score+=got.b;
+      notes.push({x:got.px,y:got.py-30,txt:'+$'+got.b,life:1,miss:false});
+      for(var k=0;k<16;k++){
+        var a=Math.random()*Math.PI*2,sp=40+Math.random()*130;
+        bits.push({x:got.px,y:got.py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-40,
+                   r:1.6+Math.random()*3.4,life:1,
+                   c:Math.random()<.45?P.bug2:P.bug});
+      }
+      say('<b>CAPTURED — '+got.n+' &nbsp;$'+got.b+'.</b> '+got.c);
+      if(window.SND)window.SND.ping();
+    }else{
+      if(cx!=null){holes.push({x:cx,y:cy});
+        notes.push({x:cx,y:cy-22,txt:'MISS',life:1,miss:true});}
+      say('Clean miss. That&#39;s another hole in the poster.');
+    }
+    if(ammo===0)reloading=.85;
+    hud();
+  }
+
+  function reload(){
+    if(state!=='play'||ammo===CHAMBERS)return;
+    reloading=.85;spin+=360;paintCyl();
+    if(window.SND)window.SND.reload();
+    say('Reloading — six fresh rounds.');
+  }
+
+  function verdict(){
+    state='over';
+    var rating = score>=1200?'LEGEND OF THE FRONTIER'
+               : score>=800?'TERRITORIAL MARSHAL'
+               : score>=450?'SWORN DEPUTY'
+               : score>=150?'GREENHORN'
+               : 'RUN OUT OF TOWN';
+    var acc=shots?Math.round(hits/shots*100):0;
+    el.veilKick.textContent='Sheriff&#39;s Rating';
+    el.veilHed.textContent=rating;
+    el.veilTake.hidden=false;
+    el.veilTake.textContent='$'+score+' collected';
+    el.veilBody.textContent=hits+' of '+shots+' shots found their mark ('+acc+
+      '% accuracy). '+(holes.length?holes.length+' holes in the poster.':'Not a mark on the poster.');
+    el.start.textContent='Again';
+    el.veil.hidden=false;
+    draw();
+  }
+
+  function begin(){
+    state='play';t0=0;left=ROUND;score=0;hits=0;shots=0;ammo=CHAMBERS;
+    reloading=0;spin=0;holes=[];bits=[];notes=[];live=[];nextPop=.35;
+    el.veil.hidden=true;el.veilTake.hidden=true;
+    say('Cylinder loaded. Six shots — make them count.');
+    hud();
+    cv.focus({preventScroll:true});
+    if(!raf)raf=requestAnimationFrame(step);
+  }
+
+  // Looking away holsters the round rather than ending it — the bounty stands.
+  function holster(){
+    if(state!=='play')return;
+    state='paused';
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    el.veilKick.textContent='Holstered';
+    el.veilHed.textContent='Round paused';
+    el.veilTake.hidden=false;
+    el.veilTake.textContent='$'+score+' so far';
+    el.veilBody.textContent='You looked away with '+Math.ceil(left)+
+      ' seconds on the clock. Your bounty is safe.';
+    el.start.textContent='Resume';
+    el.veil.hidden=false;
+  }
+  function resume(){
+    state='play';el.veil.hidden=true;el.veilTake.hidden=true;
+    last=0;if(!raf)raf=requestAnimationFrame(step);
+    cv.focus({preventScroll:true});
+  }
+
+  var last=0;
+  function step(ts){
+    raf=requestAnimationFrame(step);
+    var dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
+    if(!visible)return;
+
+    if(state==='play'){
+      left-=dt;
+      if(left<=0){left=0;hud();cancelAnimationFrame(raf);raf=0;return verdict();}
+      if(reloading>0){
+        reloading-=dt;
+        if(reloading<=0){reloading=0;ammo=CHAMBERS;paintCyl();
+          say('Loaded. Back to work.');}
+      }
+      nextPop-=dt;
+      if(nextPop<=0){pop();nextPop=.42+Math.random()*.5;}
+      // outlaws rise, hold, duck
+      for(var i=live.length-1;i>=0;i--){
+        var o=live[i];
+        if(o.phase==='rise'){
+          o.up+=dt*4.2;
+          if(o.up>=1){o.up=1;o.phase='hold';}
+        }else if(o.phase==='hold'){
+          o.hold-=dt;
+          if(o.hold<=0)o.phase='drop';
+        }else{
+          o.up-=dt*(o.dead?7:3.4);
+          if(o.up<=0)live.splice(i,1);
+        }
+      }
+      hud();
+    }
+
+    // effects keep settling even after time is up
+    for(var b=bits.length-1;b>=0;b--){
+      var p=bits[b];
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt*1.5;
+      if(p.life<=0)bits.splice(b,1);
+    }
+    for(var n=notes.length-1;n>=0;n--){
+      notes[n].y-=34*dt;notes[n].life-=dt*1.1;
+      if(notes[n].life<=0)notes.splice(n,1);
+    }
+    if(shake>0)shake=Math.max(0,shake-dt*34);
+    draw();
+    if(state!=='play'&&!bits.length&&!notes.length&&shake===0){
+      cancelAnimationFrame(raf);raf=0;
+    }
+  }
+
+  /* --- input ---------------------------------------------------------- */
+  function toGame(e){
+    var r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    if(state!=='play')return;
+    e.preventDefault();
+    var p=toGame(e);fire(p.x,p.y,null);
+  });
+  cv.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k>='1'&&k<='5'){e.preventDefault();fire(null,null,+k-1);}
+    else if(k==='r'||k==='R'){e.preventDefault();reload();}
+    else if(k===' '||k==='Enter'){
+      e.preventDefault();
+      if(state==='paused')resume();else if(state!=='play')begin();
+    }
+  });
+  el.start.addEventListener('click',function(){
+    if(state==='paused')resume();else begin();
+  });
+  el.reload.addEventListener('click',reload);
+
+  // don't burn frames while the gallery is off screen
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      visible=en[0].isIntersecting;
+      if(visible&&state==='play'&&!raf){last=0;raf=requestAnimationFrame(step);}
+    },{threshold:.08}).observe(cv);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)holster();
+  });
+
+  paintCyl();hud();fit();
+})();
+
+/* ================================================================
+   SOUND — synthesised in the browser, off until asked for.
+   No files, so nothing to load and nothing the CSP can block.
+   ================================================================ */
+window.SND=(function(){
+  var on=false,ac=null,master=null,nb=null;
+  function ready(){
+    if(!on)return null;
+    if(!ac){
+      var C=window.AudioContext||window.webkitAudioContext;
+      if(!C){on=false;return null;}
+      ac=new C();
+      master=ac.createGain();master.gain.value=.16;master.connect(ac.destination);
+      var len=Math.floor(ac.sampleRate*.5);
+      nb=ac.createBuffer(1,len,ac.sampleRate);
+      var d=nb.getChannelData(0);
+      for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    }
+    if(ac.state==='suspended')ac.resume();
+    return ac;
+  }
+  function noise(dur,type,freq,vol,when){
+    var c=ready();if(!c)return;
+    var t=when||c.currentTime;
+    var s=c.createBufferSource();s.buffer=nb;
+    var f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;
+    var g=c.createGain();
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(master);
+    s.start(t);s.stop(t+dur+.02);
+  }
+  function tone(freq,dur,vol,when,type){
+    var c=ready();if(!c)return;
+    var t=when||c.currentTime;
+    var o=c.createOscillator();o.type=type||'sine';o.frequency.value=freq;
+    var g=c.createGain();
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
+  }
+  return {
+    enabled:function(){return on;},
+    set:function(v){on=!!v;if(on)ready();},
+    click:function(){noise(.032,'highpass',2600,.45);},          // hammer
+    shot:function(){var c=ready();if(!c)return;var t=c.currentTime;
+      noise(.26,'lowpass',1500,.85,t);tone(76,.17,.5,t);},        // report
+    ping:function(){var c=ready();if(!c)return;var t=c.currentTime;
+      tone(1180,.16,.26,t);tone(1760,.12,.12,t+.012);},           // hit
+    reload:function(){var c=ready();if(!c)return;var t=c.currentTime;
+      [0,.075,.15].forEach(function(d){noise(.03,'highpass',1900,.4,t+d);});},
+    ding:function(){var c=ready();if(!c)return;var t=c.currentTime;
+      tone(940,.42,.18,t);tone(1410,.3,.08,t+.015);}              // press bell
+  };
+})();
+
+/* ================================================================
+   FURNITURE — ticker, read-progress fuse, scroll-spy, the fold,
+   hot-metal masthead, telegraph decode, figure count-up.
+   ================================================================ */
+(function(){
+  var root=document.documentElement;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- sound toggle ---------- */
+  var sb=document.getElementById('sndBtn');
+  function paintSnd(){
+    var v=window.SND.enabled();
+    sb.setAttribute('aria-pressed',String(v));
+    sb.textContent=v?'Sound On':'Sound Off';
+  }
+  try{if(localStorage.getItem('sound')==='1')window.SND.set(true);}catch(e){}
+  paintSnd();
+  sb.addEventListener('click',function(){
+    var v=!window.SND.enabled();
+    window.SND.set(v);
+    try{localStorage.setItem('sound',v?'1':'0');}catch(e){}
+    paintSnd();
+    if(v)window.SND.ding();
+  });
+
+  /* ---------- LATE WIRE ticker ---------- */
+  var HEADS=[
+    'Ghost logout run down after eight months at large',
+    'CDN direct download cuts fifteen seconds to three',
+    'Currency threaded end to end across eight layers',
+    'Suspense fallback blamed for missing navigation',
+    '211 files migrated in a single reviewable pass',
+    'Six services, five languages, one engineer',
+    'Springer publishes RAG framework for code synthesis',
+    'Garbage collector caught closing a live gRPC channel',
+    'PII never selected, therefore never leaked',
+    'Eight silent cron jobs compelled to report'
+  ];
+  var track=document.getElementById('tickTrack');
+  if(track){
+    // twice through, so translateX(-50%) loops seamlessly
+    for(var pass=0;pass<2;pass++){
+      var run=document.createElement('span');
+      run.style.display='flex';
+      if(pass)run.setAttribute('aria-hidden','true');
+      HEADS.forEach(function(h){
+        var s=document.createElement('span');
+        s.className='tick__item';s.textContent=h;
+        run.appendChild(s);
+      });
+      track.appendChild(run);
+    }
+  }
+
+  /* ---------- hot-metal masthead ---------- */
+  var nm=document.querySelector('.masthead__name');
+  if(nm&&!reduced.matches){
+    var frag=document.createDocumentFragment(),n=0;
+    Array.prototype.slice.call(nm.childNodes).forEach(function(node){
+      if(node.nodeType===3){
+        node.textContent.split('').forEach(function(ch){
+          if(!ch.trim()){frag.appendChild(document.createTextNode(ch));return;}
+          var s=document.createElement('span');
+          s.className='ch';s.style.setProperty('--d',n++);s.textContent=ch;
+          frag.appendChild(s);
+        });
+      }else{
+        var w=document.createElement('span');
+        w.className='ch';w.style.setProperty('--d',n++);
+        w.appendChild(node.cloneNode(true));
+        frag.appendChild(w);
+      }
+    });
+    nm.textContent='';nm.appendChild(frag);nm.classList.add('is-set');
+  }
+
+  /* ---------- telegraph decode + figure count-up ---------- */
+  var GLYPH='·—/|\\∙-';
+  function decode(el){
+    if(el.dataset.tg||el.children.length)return;
+    var out=el.textContent;
+    // long strings just read as noise while they resolve; 56 covers every
+    // label and department note on the page
+    if(!out||out.length>56)return;
+    el.dataset.tg='1';
+    var t0=performance.now(),dur=440+out.length*11;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur),keep=Math.floor(out.length*p),s='';
+      for(var i=0;i<out.length;i++){
+        s+= i<keep ? out.charAt(i)
+           : (out.charAt(i)===' '?' ':GLYPH.charAt((Math.random()*GLYPH.length)|0));
+      }
+      el.textContent=s;
+      if(p<1)requestAnimationFrame(tick);else el.textContent=out;
+    })(t0);
+  }
+  function countUp(dd){
+    var node=dd.querySelector('b')||dd;
+    var txt=node.textContent.trim();
+    if(node.dataset.cu||!/^\d+$/.test(txt))return;
+    node.dataset.cu='1';
+    var target=+txt,t0=performance.now(),dur=760;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur);
+      node.textContent=String(Math.round(target*(1-Math.pow(1-p,3))));
+      if(p<1)requestAnimationFrame(tick);else node.textContent=txt;
+    })(t0);
+  }
+  if(!reduced.matches&&'IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(!e.isIntersecting)return;
+        fo.unobserve(e.target);
+        if(e.target.classList.contains('figures')){
+          Array.prototype.forEach.call(e.target.querySelectorAll('dd'),countUp);
+        }else decode(e.target);
+      });
+    },{threshold:.3});
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.dept__name,.dept__note,.eyebrow,.figures'),
+      function(n){fo.observe(n);});
+  }
+
+  /* ---------- read-progress fuse, scroll-spy, drifting fold ---------- */
+  var rope=document.getElementById('fuseRope');
+  var ember=document.getElementById('fuseEmber');
+  var fold=document.getElementById('fold');
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var ticking=false,navh=44;
+
+  // cached, not read per frame — getComputedStyle inside a scroll handler
+  // forces a style recalc on every single frame
+  function readNavh(){
+    navh=parseInt(getComputedStyle(root).getPropertyValue('--navh'),10)||44;
+  }
+  readNavh();
+  window.addEventListener('resize',readNavh);
+
+  function frame(){
+    ticking=false;
+    var y=window.scrollY||root.scrollTop||0;
+    var max=root.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+
+    if(rope)rope.style.transform='scaleX('+p+')';
+    if(ember){
+      ember.style.opacity=p>.004?'1':'0';
+      ember.style.left=(p*window.innerWidth-4)+'px';
+    }
+    // the crease drifts a little as the sheet is read, never leaving view
+    if(fold&&!reduced.matches)
+      fold.style.transform='translateY('+((p-.5)*150).toFixed(1)+'px)';
+
+    // scroll-spy: the last section whose top has passed under the nav
+    var hit=-1;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i]&&secs[i].getBoundingClientRect().top<=navh+56)hit=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('is-here',i===hit);});
+  }
+  function onScroll(){
+    if(!ticking){ticking=true;requestAnimationFrame(frame);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  frame();
+
+})();
+</script>
+</body>
+</html>
