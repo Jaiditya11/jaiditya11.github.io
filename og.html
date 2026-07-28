@@ -10,13 +10,14 @@
 <style>
   *{box-sizing:border-box;margin:0}
   html,body{width:1200px;height:630px;overflow:hidden}
+  /* Deliberately NO halftone dot screen here, unlike the site itself.
+     High-frequency noise is incompressible, and it pushed the PNG to 288KB —
+     over WhatsApp's ~300KB preview limit, so the image was silently dropped.
+     A flat ground plus one soft vignette keeps this well under 100KB. */
   body{
     background:#12100c;color:#ece5d5;
     font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    background-image:
-      radial-gradient(rgba(236,229,213,.13) .7px,transparent .8px),
-      repeating-linear-gradient(0deg,rgba(236,229,213,.016) 0 2px,transparent 2px 4px);
-    background-size:5px 5px,100% 4px;
+    background-image:radial-gradient(120% 90% at 50% 0%,#1d1913,#12100c 62%);
     display:flex;padding:30px;
   }
   .frame{
