@@ -337,6 +337,55 @@ p{margin:0}
 .lead__body{columns:1;column-gap:26px;column-rule:1px solid var(--rule-hair)}
 @media (min-width:640px){.lead__body{columns:2}}
 .lead__body p{margin-bottom:.85em;text-align:justify;hyphens:auto}
+
+/* --- MOBILE: skim first, read on demand ---------------------------------
+   Justified text needs width to avoid rivers, and four paragraphs of lede
+   on a phone is a wall before the reader has any reason to care. Clamp it,
+   fade it out, and let them ask for the rest. */
+.readmore{
+  display:none;width:100%;margin-top:10px;padding:9px 0;
+  font-family:var(--f-gothic);font-size:.5625rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.22em;
+  background:none;border:0;border-top:1px solid var(--rule-hair);
+  color:var(--stamp);cursor:var(--cur);text-align:left;
+}
+.readmore::before{display:none}       /* no lasso on an inline text control */
+/* beats the display:block in the mobile block below, so a post short enough
+   to need no clamp can hide its own button */
+.readmore[hidden]{display:none}
+.post__more{position:relative}
+@media (max-width:700px){
+  .lead__body p{text-align:left;hyphens:manual}
+  .lead__body{position:relative;overflow:hidden}
+  .lead__body:not(.is-open){max-height:16em}
+  .lead__body:not(.is-open)::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:5.5em;
+    background:linear-gradient(180deg,transparent,var(--paper) 78%);
+    pointer-events:none;
+  }
+  .lead__body p:first-child::first-letter{font-size:2.9em}
+  .readmore{display:block}
+  .lead__hed{font-size:clamp(1.75rem,7.4vw,2.3rem)}
+  .lead__deck{font-size:1rem}
+  /* the nav rides on one line and scrolls, instead of stacking two rows.
+     flex:none + nowrap on the links too — otherwise they shrink and break
+     their own labels ("FRONT / PAGE") instead of letting the row scroll. */
+  .nav__in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    gap:0 18px;-webkit-overflow-scrolling:touch}
+  .nav__in::-webkit-scrollbar{display:none}
+  .nav a{flex:none;white-space:nowrap}
+  .nav__sig{display:none}
+  .dept{padding-bottom:30px}
+  .post h4{margin-top:13px}
+  /* a role with three labelled clusters of bullets is a long scroll on a
+     phone; show the intro, fold the rest */
+  .post__more:not(.is-open){max-height:13em;overflow:hidden}
+  .post__more:not(.is-open)::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:5em;
+    background:linear-gradient(180deg,transparent,var(--paper) 80%);
+    pointer-events:none;
+  }
+}
 .lead__body p:first-child::first-letter{
   float:left;font-family:var(--f-display);font-size:3.45em;line-height:.78;
   padding:.06em .1em 0 0;color:var(--stamp);
@@ -383,28 +432,59 @@ td.echo{color:var(--ink-soft);font-style:italic}
 /* ============================================================
    DISPATCHES (case studies)
    ============================================================ */
-.dispatch{padding:clamp(22px,3.4vw,32px) 0;border-top:1px solid var(--rule-hair)}
-.dispatch:first-of-type{border-top:0;padding-top:0}
-.dispatch__grid{display:grid;gap:clamp(16px,2.6vw,32px);grid-template-columns:1fr}
-@media (min-width:880px){.dispatch__grid{grid-template-columns:128px 1fr}}
-.dispatch__slug{display:flex;flex-direction:column;gap:7px}
-.dispatch__no{font-family:var(--f-display);font-size:1.9rem;line-height:1;
-  color:var(--stamp)}
-.dispatch__tags{display:flex;flex-wrap:wrap;gap:5px}
+/* Six boxes that fit one screen. Each is a <details>, so the full story is
+   still in the HTML — crawlable, and readable with JS disabled — and an open
+   card spans the whole grid like a newspaper opened out. */
+.dispatch__grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:600px){.dispatch__grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.dispatch__grid{grid-template-columns:repeat(3,1fr)}}
+
+.dispatch{
+  border:1px solid var(--rule-hair);background:var(--paper-bright);
+  min-width:0;
+}
+.dispatch[open]{grid-column:1/-1;border-color:var(--stamp)}
+.dispatch>summary{
+  list-style:none;cursor:var(--cur);padding:13px 14px 12px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.dispatch>summary::-webkit-details-marker{display:none}
+.dispatch>summary::marker{content:""}
+
+.dispatch__slug{display:flex;align-items:baseline;gap:9px}
+.dispatch__no{font-family:var(--f-mono);font-size:.75rem;color:var(--stamp);
+  letter-spacing:.06em}
+.dispatch__tags{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;
+  justify-content:flex-end}
 .tag{
-  font-family:var(--f-gothic);font-size:.5rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.14em;
-  border:1px solid var(--rule-hair);padding:3px 6px;color:var(--ink-soft);
+  font-family:var(--f-gothic);font-size:.4375rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.13em;
+  border:1px solid var(--rule-hair);padding:2px 5px;color:var(--ink-soft);
   white-space:nowrap;
 }
 .dispatch__hed{
-  font-family:var(--f-display);font-size:clamp(1.35rem,2.7vw,2.05rem);
-  line-height:1.1;letter-spacing:-.015em;margin-bottom:11px;
+  font-family:var(--f-display);font-size:clamp(1.06rem,1.5vw,1.28rem);
+  line-height:1.14;letter-spacing:-.012em;
 }
-.dispatch__deck{font-style:italic;color:var(--ink-soft);margin-bottom:14px}
-.dispatch__body{columns:1;column-gap:26px;column-rule:1px solid var(--rule-hair)}
-@media (min-width:1040px){.dispatch__body{columns:2}}
-.dispatch__body p{margin-bottom:.8em}
+.dispatch__hook{font-size:.8125rem;line-height:1.45;font-style:italic;
+  color:var(--ink-soft)}
+.dispatch__more{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--rule-hair);padding-top:7px;margin-top:auto;
+  font-family:var(--f-gothic);font-size:.4375rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);
+}
+.dispatch__more em{font-style:normal;color:var(--stamp);font-family:var(--f-mono);
+  font-size:.6875rem;letter-spacing:0;text-transform:none}
+.dispatch[open] .dispatch__more{color:var(--stamp)}
+.dispatch>summary:hover .dispatch__more{color:var(--stamp)}
+
+/* the unfolded story */
+.dispatch__body{padding:0 14px 15px;columns:1;column-gap:26px;
+  column-rule:1px solid var(--rule-hair)}
+@media (min-width:760px){.dispatch[open] .dispatch__body{columns:2}}
+@media (min-width:1180px){.dispatch[open] .dispatch__body{columns:3}}
+.dispatch__body p{margin-bottom:.8em;font-size:.9375rem}
 .dispatch__body p:last-child{margin-bottom:0}
 .dispatch__body strong{font-weight:400;font-style:italic;color:var(--ink)}
 
@@ -846,7 +926,7 @@ a:active,button:active,.tag:active,.wire:active{
 /* --- INK BLEED + MISREGISTRATION -------------------------------
    On hover the red plate slips a hair out of register, exactly the
    way a rushed newspaper run prints. Cheap: one text-shadow. */
-.nav a:hover,.wire:hover b,.dispatch:hover .dispatch__hed,
+.nav a:hover,.wire:hover b,.dispatch>summary:hover .dispatch__hed,
 .post:hover .post__role,.card:hover h3{
   text-shadow:1.4px 0 0 var(--stamp),-.6px 0 0 rgba(0,0,0,.05);
 }
@@ -924,19 +1004,21 @@ a:active,button:active,.tag:active,.wire:active{
 
 /* --- DISPATCHES: the slug number stamps itself --- */
 .dispatch__no{display:inline-block;transition:transform .3s var(--e-back),color .3s}
-.dispatch:hover .dispatch__no{transform:rotate(-7deg) scale(1.14)}
+.dispatch>summary:hover .dispatch__no{transform:rotate(-8deg) scale(1.2)}
 .dispatch__tags .tag{transition:transform .26s var(--e-back),background .22s,
   color .22s,border-color .22s}
-.dispatch:hover .dispatch__tags .tag:nth-child(1){transform:translateX(2px)}
-.dispatch:hover .dispatch__tags .tag:nth-child(2){transform:translateX(4px)}
-.dispatch:hover .dispatch__tags .tag:nth-child(3){transform:translateX(6px)}
+.dispatch>summary:hover .dispatch__tags .tag:nth-child(1){transform:translateY(-1px)}
+.dispatch>summary:hover .dispatch__tags .tag:nth-child(2){transform:translateY(-2px)}
+.dispatch>summary:hover .dispatch__tags .tag:nth-child(3){transform:translateY(-3px)}
+/* the card lifts on the summary, so an open card stops reacting while read */
 .dispatch{position:relative}
-.dispatch::before{
-  content:"";position:absolute;left:calc(var(--gut)*-.5);top:0;bottom:0;width:2px;
-  background:var(--stamp);transform:scaleY(0);transform-origin:center;
-  transition:transform .4s var(--e-out);
+.dispatch>summary{transition:transform .18s var(--e-press),background .22s var(--e-out)}
+.dispatch>summary:hover{transform:translateY(-2px);background:var(--paper-sunk)}
+/* a red seam runs down an opened card */
+.dispatch[open]::before{
+  content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;
+  background:var(--stamp);
 }
-.dispatch:hover::before{transform:scaleY(1)}
 
 /* tags: struck like type — ink fills, letter bites down */
 .tag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);
@@ -1118,6 +1200,7 @@ tbody tr:hover td.what{text-shadow:.9px 0 0 var(--stamp)}
             of it. The difference now is that when it&#39;s wrong, someone&#39;s shopping
             experience breaks.</p>
         </div>
+        <button class="readmore" type="button" id="readMore">Read the rest &nbsp;↓</button>
       </article>
 
       <aside class="figures">
@@ -1181,272 +1264,266 @@ tbody tr:hover td.what{text-shadow:.9px 0 0 var(--stamp)}
   </section>
 
   <!-- =================== DISPATCHES =================== -->
-  <section class="dept" id="dispatches">
+  <section class="dept reveal" id="dispatches">
     <div class="dept__head">
       <h2 class="dept__name">Dispatches</h2>
       <p class="dept__note">Six from the field · what I built, and why that way</p>
     </div>
 
+    <div class="dispatch__grid">
+
     <!-- 1 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">01</span>
+          <span class="dispatch__no">01</span>
           <div class="dispatch__tags">
             <span class="tag">React Native</span><span class="tag">Codemod</span>
-            <span class="tag">211 files</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">A theme that was a build-time constant becomes a switch you can flip.</h3>
-          <p class="dispatch__deck">Migrating 180 files by hand is a month of merge conflicts.
-            Migrating them with a codemod is a diff you can actually review.</p>
-          <div class="dispatch__body">
-            <p>The app&#39;s theme was a compile-time boolean. I turned it into a live user setting
-              that switches instantly and persists across relaunches: a React context exposing both
-              token sets at runtime, a <strong>useThemedStyles</strong> hook so stylesheets recompute
-              on change, and MMKV for persistence.</p>
-            <div class="why">
-              <b>Why this way</b>
-              I mirrored the existing internationalisation pattern rather than inventing a new one,
-              so the next engineer already knew how it worked. And rather than hand-edit ~180 files,
-              I wrote a deterministic codemod and kept the old mutable export alive as a
-              compatibility shim — which made an enormous mechanical diff mechanically verifiable,
-              let unmigrated screens keep compiling, and let the migration land in one piece instead
-              of dragging across a dozen half-finished branches.
-            </div>
-            <p>The bug class it exposed was the real work: memoized render callbacks — list
-              <strong>renderItem</strong>, header components, tab bars — that closed over the theme
-              without declaring it as a dependency. They compile fine and look fine, then freeze on
-              the launch theme the instant a user toggles.</p>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>React context · MMKV · deterministic codemod · compatibility shim ·
-              gated on clean <em>tsc --noEmit</em> and zero react-hooks violations</span>
-              <br><span class="result">211 files migrated in one reviewable pass</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">A build-time constant becomes a switch you can flip.</h3>
+        <p class="dispatch__hook">180 files migrated by codemod, so an enormous diff
+          stayed reviewable.</p>
+        <p class="dispatch__more"><span>Read</span><em>211 files</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>The app&#39;s theme was a compile-time boolean. I turned it into a live user
+          setting that switches instantly and persists across relaunches: a React context
+          exposing both token sets at runtime, a <strong>useThemedStyles</strong> hook so
+          stylesheets recompute on change, and MMKV for persistence.</p>
+        <div class="why">
+          <b>Why this way</b>
+          I mirrored the existing internationalisation pattern rather than inventing a new
+          one, so the next engineer already knew how it worked. And rather than hand-edit
+          ~180 files, I wrote a deterministic codemod and kept the old mutable export alive
+          as a compatibility shim — which made an enormous mechanical diff mechanically
+          verifiable, let unmigrated screens keep compiling, and let the migration land in
+          one piece instead of dragging across a dozen half-finished branches.
+        </div>
+        <p>The bug class it exposed was the real work: memoized render callbacks —
+          <strong>renderItem</strong>, header components, tab bars — that closed over the
+          theme without declaring it as a dependency. They compile fine and look fine, then
+          freeze on the launch theme the instant a user toggles.</p>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>React context · MMKV · deterministic codemod · compatibility shim ·
+          gated on clean <em>tsc --noEmit</em> and zero react-hooks violations</span>
         </div>
       </div>
-    </article>
+    </details>
 
     <!-- 2 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">02</span>
+          <span class="dispatch__no">02</span>
           <div class="dispatch__tags">
             <span class="tag">Auth</span><span class="tag">Offline</span>
-            <span class="tag">Keychain</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">The logout that healed itself before anyone could catch it.</h3>
-          <p class="dispatch__deck">A user reported being logged out at random. Not reproducible on
-            retry — because retrying online was what fixed it.</p>
-          <div class="dispatch__body">
-            <p>The cold-start auth gate decided logged-in-or-not from a legacy storage token. But the
-              newer token model keeps the durable session in the OS keychain, and bootstrap strips
-              the legacy token once a user migrates. With it gone, the gate silently fell through to
-              a <strong>network-dependent</strong> auto-login — which succeeds invisibly online and
-              fails offline.</p>
-            <p>I made the gate treat the keychain refresh token as proof of session, restored state
-              from a persisted short-lived access token so the app renders with no network at all,
-              refreshed in the background for fresh claims, and routed to login only on
-              <strong>terminal</strong> auth failure — revoked, expired, replayed — rather than on
-              any failure.</p>
-            <div class="why">
-              <b>Why it&#39;s worth telling</b>
-              The interesting part wasn&#39;t the fix, it was converting &ldquo;happens
-              sometimes&rdquo; into a deterministic repro: launch online once, enable airplane mode,
-              cold start. Intermittent bugs that heal themselves are the ones that stay open for
-              months. The fix also closed the same hole on Android, which never had the auto-login
-              fallback at all.
-            </div>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>OS keychain · JWT · request interceptor mints a bearer from the refresh token,
-              so the first request after reconnect isn&#39;t anonymous and doesn&#39;t just move the
-              logout to reconnect time</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">The logout that healed itself before anyone could catch it.</h3>
+        <p class="dispatch__hook">Not reproducible on retry — because retrying online was
+          what fixed it.</p>
+        <p class="dispatch__more"><span>Read</span><em>3 layers</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>The cold-start auth gate decided logged-in-or-not from a legacy storage token.
+          But the newer token model keeps the durable session in the OS keychain, and
+          bootstrap strips the legacy token once a user migrates. With it gone, the gate
+          silently fell through to a <strong>network-dependent</strong> auto-login — which
+          succeeds invisibly online and fails offline.</p>
+        <p>I made the gate treat the keychain refresh token as proof of session, restored
+          state from a persisted short-lived access token so the app renders with no network
+          at all, refreshed in the background for fresh claims, and routed to login only on
+          <strong>terminal</strong> auth failure — revoked, expired, replayed — rather than
+          on any failure.</p>
+        <div class="why">
+          <b>Why it&#39;s worth telling</b>
+          The interesting part wasn&#39;t the fix, it was converting &ldquo;happens
+          sometimes&rdquo; into a deterministic repro: launch online once, enable airplane
+          mode, cold start. Intermittent bugs that heal themselves are the ones that stay
+          open for months. The fix also closed the same hole on Android, which never had the
+          auto-login fallback at all.
+        </div>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>OS keychain · JWT · request interceptor mints a bearer from the refresh
+          token, so the first request after reconnect isn&#39;t anonymous and doesn&#39;t
+          just move the logout to reconnect time</span>
         </div>
       </div>
-    </article>
+    </details>
 
     <!-- 3 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">03</span>
+          <span class="dispatch__no">03</span>
           <div class="dispatch__tags">
-            <span class="tag">Python</span><span class="tag">Media</span>
-            <span class="tag">Latency</span>
+            <span class="tag">Python</span><span class="tag">Latency</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">Ten seconds to three, by reading a field we were throwing away.</h3>
-          <p class="dispatch__deck">The upstream API had been returning CDN URLs the whole time.
-            We were discarding them and paying proxies to fetch the same bytes.</p>
-          <div class="dispatch__body">
-            <p>Video acquisition ran everything through a generic downloader behind rotating
-              proxies. I implemented CDN-first download with automatic fallback. Measured across a
-              test set: 20 of 20 successful, at roughly <strong>2.9 seconds average against 10–15
-              seconds</strong>, with no proxy cost on the happy path.</p>
-            <div class="why">
-              <b>Why the fallback is selective — this is the actual engineering</b>
-              Expired URLs, HTTP errors and network timeouts fall back to the old path, because
-              those are transport failures and a second attempt might work. But size and quality
-              rejections <em>do not</em> fall back, because it&#39;s the same content and it will
-              fail identically. A blanket fallback would have doubled the work on every legitimate
-              rejection and quietly erased the entire speed win.
-            </div>
-            <p>The same instinct runs through the media pipeline: magic-byte and container-header
-              validation during streaming download, header checks before handing a file to OpenCV,
-              playlist pre-checks before spawning a transcode. An invalid file passed to a frame
-              extractor doesn&#39;t raise cleanly — it crashes, hangs, or returns a
-              plausible-looking empty result three stages downstream.</p>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>httpx · yt-dlp fallback path · ffmpeg · OpenCV · S3 · MP4 ftyp validation</span>
-              <br><span class="result">10–15s → 2.9s · 20/20 success</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">Ten seconds to three, by reading a field we threw away.</h3>
+        <p class="dispatch__hook">The API had returned CDN URLs all along. We paid proxies
+          for the same bytes.</p>
+        <p class="dispatch__more"><span>Read</span><em>2.9s avg</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>Video acquisition ran everything through a generic downloader behind rotating
+          proxies. I implemented CDN-first download with automatic fallback. Measured across
+          a test set: 20 of 20 successful, at roughly <strong>2.9 seconds average against
+          10–15 seconds</strong>, with no proxy cost on the happy path.</p>
+        <div class="why">
+          <b>Why the fallback is selective — this is the actual engineering</b>
+          Expired URLs, HTTP errors and network timeouts fall back to the old path, because
+          those are transport failures and a second attempt might work. But size and quality
+          rejections <em>do not</em> fall back, because it&#39;s the same content and it will
+          fail identically. A blanket fallback would have doubled the work on every
+          legitimate rejection and quietly erased the entire speed win.
+        </div>
+        <p>The same instinct runs through the media pipeline: magic-byte and container-header
+          validation during streaming download, header checks before handing a file to
+          OpenCV, playlist pre-checks before spawning a transcode. An invalid file passed to
+          a frame extractor doesn&#39;t raise cleanly — it crashes, hangs, or returns a
+          plausible-looking empty result three stages downstream.</p>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>httpx · yt-dlp fallback path · ffmpeg · OpenCV · S3 · MP4 ftyp validation</span>
         </div>
       </div>
-    </article>
+    </details>
 
     <!-- 4 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">04</span>
+          <span class="dispatch__no">04</span>
           <div class="dispatch__tags">
-            <span class="tag">Next.js</span><span class="tag">SSR</span>
-            <span class="tag">SEO</span>
+            <span class="tag">Next.js</span><span class="tag">SEO</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">Crawlers were seeing a storefront with no navigation at all.</h3>
-          <p class="dispatch__deck">One hook, in one component, was deleting the entire global header
-            from the server-rendered HTML.</p>
-          <div class="dispatch__body">
-            <p>The global header called <strong>useSearchParams()</strong>. In the App Router that
-              forces the enclosing Suspense boundary to emit its null fallback during server
-              rendering — so the header only existed after client hydration, and was entirely absent
-              with JavaScript disabled.</p>
-            <p>I dropped the hook and read the query fallback through
-              <strong>useSyncExternalStore</strong> with an empty server snapshot so the full header
-              renders server-side, unwrapped it from Suspense, gave it semantic
-              <strong>nav aria-label</strong> structure, and made mobile links hide via CSS instead
-              of unmounting so they stay in the server HTML.</p>
-            <div class="why">
-              <b>Why a native element beat a React one</b>
-              The support and policy menu was a JavaScript-only React modal, so I rebuilt it as a
-              native <em>&lt;details&gt;</em> disclosure with real anchor tags. Every policy
-              destination is now a crawlable link that works with scripting disabled, at zero
-              JavaScript cost. Reaching for the HTML element instead of the state machine was the
-              entire point.
-            </div>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>Next.js App Router · RSC/SSR · useSyncExternalStore ·
-              progressive enhancement · verified by curling the HTML and by loading with JS off</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">Crawlers were seeing a storefront with no navigation.</h3>
+        <p class="dispatch__hook">One hook, in one component, deleted the global header from
+          the server HTML.</p>
+        <p class="dispatch__more"><span>Read</span><em>SSR fix</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>The global header called <strong>useSearchParams()</strong>. In the App Router
+          that forces the enclosing Suspense boundary to emit its null fallback during
+          server rendering — so the header only existed after client hydration, and was
+          entirely absent with JavaScript disabled.</p>
+        <p>I dropped the hook and read the query fallback through
+          <strong>useSyncExternalStore</strong> with an empty server snapshot so the full
+          header renders server-side, unwrapped it from Suspense, gave it semantic
+          <strong>nav aria-label</strong> structure, and made mobile links hide via CSS
+          instead of unmounting so they stay in the server HTML.</p>
+        <div class="why">
+          <b>Why a native element beat a React one</b>
+          The support and policy menu was a JavaScript-only React modal, so I rebuilt it as
+          a native <em>&lt;details&gt;</em> disclosure with real anchor tags. Every policy
+          destination is now a crawlable link that works with scripting disabled, at zero
+          JavaScript cost. Reaching for the HTML element instead of the state machine was
+          the entire point.
+        </div>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>Next.js App Router · RSC/SSR · useSyncExternalStore · progressive
+          enhancement · verified by curling the HTML and loading with JS off</span>
         </div>
       </div>
-    </article>
+    </details>
 
     <!-- 5 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">05</span>
+          <span class="dispatch__no">05</span>
           <div class="dispatch__tags">
             <span class="tag">FastAPI</span><span class="tag">asyncio</span>
-            <span class="tag">Redis lock</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">Who owns the lock when the request has already returned?</h3>
-          <p class="dispatch__deck">Making AI image generation asynchronous meant the handler
-            finishes while the work is still running — and it was releasing the lock on its way out.</p>
-          <div class="dispatch__body">
-            <p>The AI chat generated images synchronously, blocking a request for around ten seconds.
-              I added an opt-in flag that returns the queued assistant message immediately and moves
-              generation to a background task, plus a long-poll endpoint that waits on an in-process
-              event with a database poll as a restart-safe fallback.</p>
-            <p>The Redis lock guarding generation per conversation was released in the handler&#39;s
-              <strong>finally</strong> block. In the async path that frees it early. I transferred
-              lock <strong>ownership</strong> to the background task through a mutable state handle,
-              made the handler skip release when ownership had moved, and extended the TTL to give
-              the background work headroom.</p>
-            <div class="why">
-              <b>Why opt-in rather than a rewrite</b>
-              There are older app versions in the field that will never update. The flag defaults to
-              off, text prompts stay synchronous regardless, the new response field is optional, and
-              the new route is purely additive — so old clients get today&#39;s behaviour byte for
-              byte. Shipping into a mobile app means you don&#39;t get to choose when your clients
-              upgrade.
-            </div>
-            <p>On the client I built the other half: a purpose-built &ldquo;creating image&rdquo;
-              loader with a cycling phrase animation. A ten-second generic spinner reads as
-              <em>broken</em>; a loader that names what&#39;s happening reads as <em>working</em>.
-              Identical wait, completely different product.</p>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>FastAPI · asyncio.Event with DB-poll fallback · Redis distributed lock ·
-              long-polling with 504-on-timeout so the client re-calls</span>
-              <br><span class="result">8 new route tests · 374 existing tests green</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">Who owns the lock when the request has already returned?</h3>
+        <p class="dispatch__hook">Going async meant the handler finished while the work was
+          still running.</p>
+        <p class="dispatch__more"><span>Read</span><em>10s → instant</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>The AI chat generated images synchronously, blocking a request for around ten
+          seconds. I added an opt-in flag that returns the queued assistant message
+          immediately and moves generation to a background task, plus a long-poll endpoint
+          that waits on an in-process event with a database poll as a restart-safe
+          fallback.</p>
+        <p>The Redis lock guarding generation per conversation was released in the
+          handler&#39;s <strong>finally</strong> block. In the async path that frees it
+          early. I transferred lock <strong>ownership</strong> to the background task through
+          a mutable state handle, made the handler skip release when ownership had moved, and
+          extended the TTL to give the background work headroom.</p>
+        <div class="why">
+          <b>Why opt-in rather than a rewrite</b>
+          There are older app versions in the field that will never update. The flag defaults
+          to off, text prompts stay synchronous regardless, the new response field is
+          optional, and the new route is purely additive — so old clients get today&#39;s
+          behaviour byte for byte. Shipping into a mobile app means you don&#39;t get to
+          choose when your clients upgrade.
+        </div>
+        <p>On the client I built the other half: a purpose-built &ldquo;creating image&rdquo;
+          loader with a cycling phrase animation. A ten-second generic spinner reads as
+          <em>broken</em>; a loader that names what&#39;s happening reads as <em>working</em>.
+          Identical wait, completely different product.</p>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>FastAPI · asyncio.Event with DB-poll fallback · Redis distributed lock ·
+          long-polling with 504-on-timeout so the client re-calls · 8 new route tests,
+          374 existing tests green</span>
         </div>
       </div>
-    </article>
+    </details>
 
     <!-- 6 -->
-    <article class="dispatch reveal">
-      <div class="dispatch__grid">
+    <details class="dispatch">
+      <summary>
         <div class="dispatch__slug">
-          <span class="dispatch__no mono">06</span>
+          <span class="dispatch__no">06</span>
           <div class="dispatch__tags">
             <span class="tag">Gemini</span><span class="tag">Pydantic</span>
-            <span class="tag">Research → prod</span>
           </div>
         </div>
-        <div>
-          <h3 class="dispatch__hed">The paper and the pipeline are the same idea, four years apart.</h3>
-          <p class="dispatch__deck">Schema-validated output, retrieval as a correctness mechanism,
-            structured parsing over free-form text. Once a publication; now a live catalogue.</p>
-          <div class="dispatch__body">
-            <p>Product data is extracted from arbitrary retailer HTML using Gemini against a Pydantic
-              schema, alongside vendor APIs and structured JSON-LD where sites provide it. I moved
-              extraction to <strong>JSON mode</strong>, because free-form responses occasionally came
-              back malformed and there is no good way to salvage those at scale.</p>
-            <div class="why">
-              <b>Why every failure mode needs a bounded outcome</b>
-              I designed progressive HTML truncation on token-limit retry, so an oversized page
-              degrades toward a partial answer instead of failing outright — and cut retry attempts
-              where retries were provably not helping, because a retry that can&#39;t succeed is just
-              latency and cost. LLM extraction is only production-viable if every failure mode has a
-              defined, bounded result.
-            </div>
-            <p>Threading a currency field end to end sounds trivial and wasn&#39;t: extraction
-              schema, both HTML and screenshot parser prompts, structured storefront JSON,
-              per-marketplace paths, then extractor, service layer, Redis cache, database, and
-              downstream events, with ISO 4217 validation throughout. A price without a currency
-              isn&#39;t data, it&#39;s a number — and a partially-threaded field is
-              <strong>worse</strong> than no field, because it produces confidently wrong prices.</p>
-            <div class="tech">
-              <b>Technical note</b>
-              <span>Gemini structured output · Pydantic · Playwright · BeautifulSoup ·
-              threshold-based price comparison to kill false &ldquo;price changed&rdquo; events</span>
-            </div>
-          </div>
+        <h3 class="dispatch__hed">The paper and the pipeline are the same idea, four years apart.</h3>
+        <p class="dispatch__hook">Schema-validated output and retrieval as correctness. Once
+          a publication; now a live catalogue.</p>
+        <p class="dispatch__more"><span>Read</span><em>Springer, 2025</em></p>
+      </summary>
+      <div class="dispatch__body">
+        <p>Product data is extracted from arbitrary retailer HTML using Gemini against a
+          Pydantic schema, alongside vendor APIs and structured JSON-LD where sites provide
+          it. I moved extraction to <strong>JSON mode</strong>, because free-form responses
+          occasionally came back malformed and there is no good way to salvage those at
+          scale.</p>
+        <div class="why">
+          <b>Why every failure mode needs a bounded outcome</b>
+          I designed progressive HTML truncation on token-limit retry, so an oversized page
+          degrades toward a partial answer instead of failing outright — and cut retry
+          attempts where retries were provably not helping, because a retry that can&#39;t
+          succeed is just latency and cost. LLM extraction is only production-viable if every
+          failure mode has a defined, bounded result.
+        </div>
+        <p>Threading a currency field end to end sounds trivial and wasn&#39;t: extraction
+          schema, both HTML and screenshot parser prompts, structured storefront JSON,
+          per-marketplace paths, then extractor, service layer, Redis cache, database, and
+          downstream events, with ISO 4217 validation throughout. A price without a currency
+          isn&#39;t data, it&#39;s a number — and a partially-threaded field is
+          <strong>worse</strong> than no field, because it produces confidently wrong
+          prices.</p>
+        <div class="tech">
+          <b>Technical note</b>
+          <span>Gemini structured output · Pydantic · Playwright · BeautifulSoup ·
+          threshold-based price comparison to kill false &ldquo;price changed&rdquo; events</span>
         </div>
       </div>
-    </article>
+    </details>
+
+    </div>
+
   </section>
 
   <!-- =================== SHOOTING GALLERY =================== -->
@@ -2430,6 +2507,61 @@ window.SND=(function(){
     paintSnd();
     if(v)window.SND.ding();
   });
+
+  /* ---------- mobile lede: expand on request ---------- */
+  var rm=document.getElementById('readMore');
+  var lb=document.querySelector('.lead__body');
+  if(rm&&lb){
+    rm.addEventListener('click',function(){
+      lb.classList.add('is-open');
+      rm.remove();
+    });
+  }
+
+  /* ---------- ledger posts: fold the detail on phones ----------
+     The wrapper is built on every viewport so there is no re-wrapping on
+     resize; CSS decides whether it is actually clamped. */
+  var folds=[];
+  Array.prototype.forEach.call(document.querySelectorAll('.post'),function(post){
+    var col=post.querySelector(':scope > div');
+    if(!col)return;
+    var kids=Array.prototype.slice.call(col.children);
+    var cut=-1;
+    for(var i=0;i<kids.length;i++){
+      var t=kids[i].tagName;
+      if(t==='H4'||t==='UL'||kids[i].classList.contains('why')){cut=i;break;}
+    }
+    if(cut<1)return;                       // nothing worth folding
+    var wrap=document.createElement('div');
+    wrap.className='post__more';
+    col.insertBefore(wrap,kids[cut]);
+    for(var j=cut;j<kids.length;j++)wrap.appendChild(kids[j]);
+    var btn=document.createElement('button');
+    btn.className='readmore';
+    btn.type='button';
+    btn.innerHTML='Read the rest &nbsp;↓';
+    col.appendChild(btn);
+    btn.addEventListener('click',function(){
+      wrap.classList.add('is-open');
+      btn.remove();
+      folds=folds.filter(function(f){return f.wrap!==wrap;});
+    });
+    folds.push({wrap:wrap,btn:btn});
+  });
+  function sizeFolds(){
+    var narrow=window.matchMedia('(max-width:700px)').matches;
+    folds.forEach(function(f){
+      // all four current entries clear this; the floor exists so a future
+      // short entry isn't given a control that saves nothing
+      if(!narrow||f.wrap.scrollHeight<=340){
+        f.wrap.classList.add('is-open');f.btn.hidden=true;
+      }else{
+        f.wrap.classList.remove('is-open');f.btn.hidden=false;
+      }
+    });
+  }
+  sizeFolds();
+  window.addEventListener('resize',sizeFolds);
 
   /* ---------- LATE WIRE ticker ---------- */
   var HEADS=[
