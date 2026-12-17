@@ -3,71 +3,54 @@
 <head>
 <meta charset="utf-8">
 <title>OG card source</title>
-<!-- Source for og.png. Rendered headlessly at exactly 1200x630:
-     chrome --headless --screenshot=og.png --window-size=1200,630 og.html
-     Purpose-built for the frame rather than a crop of the live page, which
-     would clip the masthead awkwardly at this ratio. -->
+<!-- Source for og.jpg, the link-preview image (WhatsApp, LinkedIn, Slack).
+     Render at exactly 1200x630, then convert to JPEG:
+       chrome --headless --hide-scrollbars --screenshot=og.png --window-size=1200,630 og.html
+       sips -s format jpeg -s formatOptions 82 og.png --out og.jpg
+     Keep og.jpg well under ~300KB or WhatsApp silently drops the preview,
+     so: flat gradients only, no noise or fine texture. -->
 <style>
-  *{box-sizing:border-box;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1200px;height:630px;overflow:hidden}
-  /* Deliberately NO halftone dot screen here, unlike the site itself.
-     High-frequency noise is incompressible, and it pushed the PNG to 288KB —
-     over WhatsApp's ~300KB preview limit, so the image was silently dropped.
-     A flat ground plus one soft vignette keeps this well under 100KB. */
-  body{
-    background:#12100c;color:#ece5d5;
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    background-image:radial-gradient(120% 90% at 50% 0%,#1d1913,#12100c 62%);
-    display:flex;padding:30px;
-  }
-  .frame{
-    flex:1;border:1px solid rgba(236,229,213,.3);
-    padding:38px 52px;display:flex;flex-direction:column;
-  }
-  .goth{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
-  .top{display:flex;justify-content:space-between;align-items:baseline}
-  .eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.3em;
-    color:#7a7362}
-  .stamp{
-    font-size:11px;text-transform:uppercase;letter-spacing:.2em;
-    color:#12100c;background:#e3634e;padding:6px 12px;
-  }
-  .dbl{border-top:4px solid #ece5d5;border-bottom:1px solid #ece5d5;
-    padding-top:3px;margin:20px 0 0}
-  .name{
-    font-size:206px;line-height:.9;text-transform:uppercase;
-    letter-spacing:-.03em;margin:16px 0 4px;
-  }
-  .name i{font-style:normal;color:#e3634e}
-  .deck{
-    font-size:27px;line-height:1.34;font-style:italic;color:#aea695;
-    max-width:23ch;
-  }
-  .spacer{flex:1}
-  .hair{height:1px;background:rgba(236,229,213,.3);margin-bottom:16px}
-  .foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-  .foot span{font-size:13px;text-transform:uppercase;letter-spacing:.19em;
-    color:#aea695;white-space:nowrap}
-  .foot .url{color:#e3634e}
+  body{background:radial-gradient(900px 520px at 72% 30%,#1d2434 0%,#0b0d12 65%);color:#eef1f7;
+    font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;position:relative}
+  .mono{font-family:"JetBrains Mono",Menlo,monospace}
+  .scene{position:absolute;right:70px;top:70px;width:470px;height:470px;perspective:900px}
+  .cube{position:absolute;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(38deg)}
+  .cube i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.06)}
+  .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2));background:linear-gradient(135deg,rgba(251,191,36,.38),#242a3a 55%,#0e1118)}
+  .cube i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(160deg,rgba(94,234,212,.25),#161b26 60%)}
+  .cube i:nth-child(3){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:linear-gradient(160deg,rgba(251,191,36,.5),#1a1f2b 65%)}
+  .cube i:nth-child(4){transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(180deg,rgba(251,191,36,.6),#202636)}
+  .orb{position:absolute;width:70px;height:70px;border-radius:50%;left:300px;top:10px;
+    background:radial-gradient(circle at 35% 35%,#fff7e0,#fbbf24 45%,#f97316 75%);
+    box-shadow:0 0 60px 22px rgba(251,191,36,.35),0 0 160px 70px rgba(249,115,22,.18)}
+  .ring{position:absolute;left:20px;top:300px;width:130px;height:130px;border-radius:50%;border:12px solid rgba(94,234,212,.55);transform:rotateX(60deg) rotateZ(20deg)}
+  .copy{position:absolute;left:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:720px}
+  .logo{font-size:24px;font-weight:700;color:#5eead4;margin-bottom:46px}
+  .logo b{color:#eef1f7}.logo i{font-style:normal;color:#a78bfa}
+  h1{font-size:118px;line-height:.92;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+  .role{font-size:25px;letter-spacing:.16em;text-transform:uppercase;margin-top:28px}
+  .role span{display:inline-block;width:14px;height:26px;background:#5eead4;vertical-align:-4px;margin-left:6px}
+  .tags{margin-top:34px;font-size:18px;color:#97a0b3;display:flex;gap:26px}
+  .tags span::before{content:"▸ ";color:#fbbf24}
+  .url{position:absolute;left:80px;bottom:44px;font-size:18px;color:#5eead4}
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="top">
-      <p class="goth eyebrow">The Production Record of a Product Engineer</p>
-      <p class="goth stamp">Night Edition</p>
-    </div>
-    <div class="dbl"></div>
-    <h1 class="name">Jaiditya<i>.</i></h1>
-    <p class="deck">Ships across six services, five languages, and every
-      layer in between.</p>
-    <div class="spacer"></div>
-    <div class="hair"></div>
-    <div class="foot">
-      <span class="goth">Product Engineer @ Shoppin&rsquo;</span>
-      <span class="goth">AI Systems &nbsp;·&nbsp; Full Stack &nbsp;·&nbsp; Product</span>
-      <span class="goth url">jaiditya11.github.io</span>
-    </div>
+  <div class="scene">
+    <div class="cube" style="--s:200px;width:200px;height:200px;left:130px;top:120px"><i></i><i></i><i></i><i></i></div>
+    <div class="cube" style="--s:110px;width:110px;height:110px;left:20px;top:40px"><i></i><i></i><i></i><i></i></div>
+    <div class="cube" style="--s:90px;width:90px;height:90px;left:340px;top:330px"><i></i><i></i><i></i><i></i></div>
+    <div class="ring"></div>
+    <div class="orb"></div>
   </div>
+  <div class="copy">
+    <p class="logo mono">jaiditya<b>.</b><i>_</i></p>
+    <h1>Jaiditya<br>Nair</h1>
+    <p class="role mono">Product Engineer<span></span></p>
+    <div class="tags mono"><span>AI · LLMs</span><span>Backend</span><span>Web &amp; Mobile</span></div>
+  </div>
+  <p class="url mono">jaiditya11.github.io</p>
 </body>
 </html>
