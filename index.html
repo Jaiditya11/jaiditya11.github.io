@@ -19,6 +19,9 @@
 <meta name="twitter:image" content="https://jaiditya11.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7fa">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -128,6 +131,10 @@ section{position:relative;padding:130px 0}
 .about__text p strong{color:var(--ink);font-weight:500}
 .about__text .hl{color:var(--teal)}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figlink{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}.figlink:hover{border-color:var(--teal);transform:translateY(-2px)}
+a.hl{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.paperlink{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.paperlink:hover{color:var(--ink)}
 .fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .fig b{display:block;font-size:40px;line-height:1;font-weight:700;background:linear-gradient(120deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .fig span{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.5}
@@ -157,7 +164,7 @@ section{position:relative;padding:130px 0}
 .feature{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
 .feature__txt p{font-family:var(--mono);font-size:16px;line-height:1.85;color:var(--body)}
 .feature__card{position:relative}
-.feature__kicker{font-size:15px;color:var(--mute);margin-top:30px}
+.feature__kicker{font-size:15px;color:var(--mute);margin-top:0}
 .feature__name{font-family:var(--mono);font-size:32px;font-weight:700;margin:6px 0 18px}
 .btn{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:15px;font-weight:500;background:var(--violet);color:#0b0d12;border:0;padding:13px 24px;border-radius:4px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(167,139,250,.7)}
@@ -169,12 +176,31 @@ section{position:relative;padding:130px 0}
 .phone__notch{position:absolute;top:8px;left:50%;width:90px;height:22px;background:#05070a;border-radius:12px;transform:translateX(-50%)}
 .bub{max-width:82%;padding:10px 13px;border-radius:16px;font-size:12.5px;line-height:1.45}
 .bub.me{align-self:flex-end;background:var(--violet);color:#0b0d12;border-bottom-right-radius:4px}
-.bub.ai{background:#222838;border-bottom-left-radius:4px}
+.bub.ai{background:#222838;color:#e6e9ef;border-bottom-left-radius:4px}
 .gen{background:#222838;border-radius:16px;border-bottom-left-radius:4px;padding:12px;width:78%}
 .gen__img{height:150px;border-radius:10px;background:linear-gradient(110deg,#2a3142 30%,#3b4459 50%,#2a3142 70%);background-size:250% 100%;animation:shimmer 1.6s linear infinite;display:grid;place-items:center}
 .gen__img span{font-family:var(--mono);font-size:11px;color:var(--teal)}
-.gen__txt{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px}
+.gen__txt{font-family:var(--mono);font-size:11px;color:#8b94a6;margin-top:8px}
 @keyframes shimmer{to{background-position:-150% 0}}
+.gen__img{position:relative;overflow:hidden}
+.gen__img svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.06);transition:opacity .5s,transform .7s}
+.gen.done .gen__img{animation:none;background:#2a3142}
+.gen.done .gen__img svg{opacity:1;transform:none}
+.gen.done .gen__img span{display:none}
+.phone__screen .bub,.phone__screen .gen{transition:opacity .35s,transform .35s}
+.phone__screen .hide{opacity:0;transform:translateY(8px)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.chip:hover,.chip.on{border-color:var(--teal);color:var(--teal)}
+.chip:disabled{opacity:.5;cursor:default}
+.demo__hint{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:34px}
+.also{margin-top:44px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;background:var(--card)}
+.also__k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.feature__txt .also__name{font-family:var(--sans);font-size:22px;font-weight:600;color:var(--ink);margin:4px 0 6px;line-height:1.3}
+.feature__txt .also__txt{font-size:14px;line-height:1.75}
+.also__txt b{color:var(--ink);font-weight:500}
+.also__go{margin-top:10px;background:none;border:0;padding:0;font-family:var(--mono);font-size:14px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:4px}
+.also__go:hover{color:var(--teal)}
 @media (max-width:900px){.feature{grid-template-columns:1fr}}
 @media (max-width:560px){.phone{width:min(250px,70%)}.xcard{padding:26px 20px 28px}html .top{width:40px;height:40px;right:16px;bottom:16px;border-radius:50%}}
 
@@ -400,7 +426,7 @@ html.vt-ink .sym-ink{display:block;view-transition-name:symbiote}
     <div class="about__grid">
       <div class="about__text reveal" style="--d:2">
         <p>I'm a full-stack product engineer. I build AI-powered products end to end, and I don't stop at the API boundary: <strong>the Postgres migration, the FastAPI or Node endpoint, and the Next.js or React Native screen</strong> are usually all mine.</p>
-        <p>I came to this from research. I published a <span class="hl">Springer paper on retrieval-augmented generation for code synthesis</span>, then spent two internships putting language models to work on real document and identity problems.</p>
+        <p>I came to this from research. I published a <a class="hl" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Springer paper on retrieval-augmented generation for code synthesis</a>, then spent two internships putting language models to work on real document and identity problems.</p>
         <p>Since Dec 2025 I've been a product engineer at <strong>Shoppin'</strong>, a VC-backed AI fashion and made-to-measure tailoring startup. You can search a garment from a photo, ask an AI stylist for outfits, and order clothes made to your measurements. I joined as an intern and was promoted to Product Engineer in Mar 2026.</p>
         <p>The thread through all of it: get reliable structure out of a probabilistic model, then build something people can trust on top of it.</p>
       </div>
@@ -409,7 +435,7 @@ html.vt-ink .sym-ink{display:block;view-transition-name:symbiote}
         <div class="fig"><b>~2.9s</b><span>video downloads, down from 10–15s in testing</span></div>
         <div class="fig"><b>~30</b><span>lock-aware PostgreSQL migrations shipped</span></div>
         <div class="fig"><b>4</b><span>layers: DB, API, web and mobile</span></div>
-        <div class="fig wide"><b>Springer</b><span>“From Prompt to Programs: A RAG-Based Framework for Code Synthesis”, 2025</span></div>
+        <a class="fig wide figlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener" aria-label="Read the Springer paper"><b>Springer</b><span>“From Prompt to Programs: A RAG-Based Framework for Code Synthesis”, 2025 ↗</span></a>
       </div>
     </div>
   </div>
@@ -473,18 +499,30 @@ html.vt-ink .sym-ink{display:block;view-transition-name:symbiote}
 
     <div class="feature">
       <div class="feature__txt reveal">
-        <p>The AI stylist chat used to freeze for about ten seconds while it generated an image. I moved generation to a background task, added a long-poll endpoint, and built the “creating image” loader in the app. Old app versions kept working the whole time.</p>
         <p class="feature__kicker">Featured project</p>
         <p class="feature__name">Async AI image generation</p>
-        <button class="btn" data-open="w-async">View project</button>
+        <p>The AI stylist chat held the request open for about ten seconds while the model generated each image, so the whole chat froze. I moved generation into a background task: the chat now replies in about two seconds, and a long-poll endpoint hands the image over the moment it's ready. The app just shows a loader in the meantime, and old app versions kept working the whole time.</p>
+        <button class="btn" data-open="w-async" style="margin-top:14px">View project</button>
+        <div class="also">
+          <span class="also__k">Also built</span>
+          <p class="also__name">Visual product search</p>
+          <p class="also__txt">Snap a photo of a garment and get the closest products from the catalog: <b>Gemini</b> embeddings, <b>Zilliz</b> vector search, prices pulled live from the storefront.</p>
+          <button class="also__go" type="button" data-open="w-visual">Read the story</button>
+        </div>
       </div>
-      <div class="feature__card reveal" style="--d:2" aria-hidden="true">
-        <div class="phone"><div class="phone__notch"></div>
-          <div class="phone__screen">
-            <div class="bub me">Show me a linen shirt look for a beach wedding</div>
-            <div class="bub ai">On it. Generating a look for you…</div>
-            <div class="gen"><div class="gen__img"><span>creating image</span></div><div class="gen__txt">picking fabrics · ~2s to respond</div></div>
+      <div class="feature__card reveal" style="--d:2">
+        <div class="phone" id="demoPhone"><div class="phone__notch"></div>
+          <div class="phone__screen" aria-live="polite">
+            <div class="bub me" id="demoAsk">Show me a linen shirt look for a beach wedding</div>
+            <div class="bub ai" id="demoAck">On it. Generating a look for you…</div>
+            <div class="gen" id="demoGen"><div class="gen__img"><span>tap a prompt below</span></div><div class="gen__txt">replied in ~2s · image on its way</div></div>
           </div>
+        </div>
+        <p class="demo__hint">Try the stylist: pick a prompt</p>
+        <div class="chips" id="demoChips" role="group" aria-label="Try the stylist demo">
+          <button type="button" class="chip" data-look="beach">Beach wedding</button>
+          <button type="button" class="chip" data-look="street">Streetwear</button>
+          <button type="button" class="chip" data-look="office">Office</button>
         </div>
       </div>
     </div>
@@ -527,7 +565,7 @@ GET  /await?timeout=55
         </div>
       </article>
 
-      <article class="work reveal" data-cat="ai backend" style="--d:1">
+      <article class="work reveal" id="w-visual" data-cat="ai backend" style="--d:1">
         <div class="work__art" data-big="0.9" style="--g:linear-gradient(135deg,#0f4c4a,#141823)"><pre>image → gemini-embedding
       → L2 normalise
       → Zilliz ANN → catalog</pre></div>
@@ -712,6 +750,7 @@ useThemedStyles()    // live toggle</pre></div>
           <p>An AI agent that generates Python from natural language through a retrieval-augmented pipeline: LlamaIndex for indexing and query routing, Mistral and CodeLlama served locally via Ollama, and Pydantic validating the structured output.</p>
           <h4>The idea</h4>
           <p>A model asked to write code cold will invent APIs. Retrieving the relevant documentation first keeps it to interfaces that exist. Routing matters because retrieving from the wrong corpus is worse than retrieving nothing, and validation matters because an agent's output has to be usable by a machine, not just plausible.</p>
+          <p><a class="paperlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Read the paper on Springer ↗</a></p>
           <p class="note">LlamaIndex · Ollama · Mistral · CodeLlama · Pydantic</p>
         </div>
       </article>
@@ -841,6 +880,7 @@ MOTA 76.6 · 40–155 FPS</pre></div>
         <h3>From Prompt to Programs: A RAG-Based Framework for Code Synthesis</h3>
         <p class="rcard__m">peer-reviewed</p>
         <p>Retrieval as a way to ground code generation, with structured validation of model output. The root of everything I now do with language models in production.</p>
+        <a class="paperlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Read the paper on Springer ↗</a>
       </article>
       <article class="rcard reveal" style="--d:1">
         <p class="rcard__k">Certification</p>
@@ -1006,6 +1046,55 @@ MOTA 76.6 · 40–155 FPS</pre></div>
   });
   dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   dlg.addEventListener('close', function(){ if (opener) opener.focus(); });
+})();
+</script>
+<script>
+/* Stylist demo in the featured phone: the chat answers fast, the image arrives later (as in the async rework). */
+(function(){
+  var phone = document.getElementById('demoPhone'); if (!phone) return;
+  var ask = document.getElementById('demoAsk'), ack = document.getElementById('demoAck'), gen = document.getElementById('demoGen');
+  var img = gen.querySelector('.gen__img'), label = img.querySelector('span'), txt = gen.querySelector('.gen__txt');
+  var chips = document.querySelectorAll('#demoChips .chip'), timers = [];
+  function look(sky, ground, shirt, trousers, accent, extra){
+    return '<svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="g' + shirt.slice(1) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>'
+      + '<rect width="200" height="150" fill="url(#g' + shirt.slice(1) + ')"/>' + (extra || '') + '<rect y="112" width="200" height="38" fill="' + ground + '"/>'
+      + '<path d="M86 30c4 5 24 5 28 0l20 8 10 30-14 4-4-12v50H74V60l-4 12-14-4 10-30z" fill="' + shirt + '"/>'
+      + '<path d="M93 30l7 12 7-12" fill="none" stroke="' + accent + '" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<path d="M100 42v38" stroke="' + accent + '" stroke-width="1.2" stroke-dasharray="2 5" opacity=".7"/>'
+      + '<path d="M76 110h48l-3 32h-17l-4-24-4 24H79z" fill="' + trousers + '"/>'
+      + '<circle cx="100" cy="21" r="9" fill="#e8c4a0"/></svg>';
+  }
+  var LOOKS = {
+    beach: {ask:'Show me a linen shirt look for a beach wedding', note:'linen shirt · stone chinos',
+      svg: look(['#8fd3f4','#d9f1fb'], '#ecd9b0', '#f4efe4', '#cdbb98', '#b9ad95', '<circle cx="162" cy="30" r="13" fill="#ffe08a"/><rect y="100" width="200" height="14" fill="#5fb7d6"/>')},
+    street: {ask:'Give me an all-black streetwear fit', note:'oversized tee · cargo pants',
+      svg: look(['#3a3f4b','#6b6f7a'], '#2a2d33', '#16181d', '#3b3f2f', '#5eead4', '<rect x="20" y="40" width="26" height="72" fill="#2b2f37"/><rect x="152" y="26" width="30" height="86" fill="#2b2f37"/>')},
+    office: {ask:'Something sharp for a Monday office meeting', note:'oxford shirt · navy trousers',
+      svg: look(['#e9edf3','#cfd8e3'], '#b9c2cf', '#cfe0f5', '#1f2a44', '#7d93b5', '<rect x="22" y="24" width="44" height="54" rx="3" fill="#f7f9fc" stroke="#aab4c2"/><rect x="138" y="30" width="40" height="46" rx="3" fill="#f7f9fc" stroke="#aab4c2"/>')}
+  };
+  function run(key){
+    if (io) io.disconnect();
+    var L = LOOKS[key]; timers.forEach(clearTimeout); timers = [];
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.look === key); });
+    img.querySelectorAll('svg').forEach(function(o){ o.remove(); });
+    gen.classList.remove('done'); label.textContent = 'creating image';
+    ask.textContent = L.ask; ask.classList.add('hide'); ack.classList.add('hide'); gen.classList.add('hide');
+    timers.push(setTimeout(function(){ ask.classList.remove('hide'); }, 120));
+    timers.push(setTimeout(function(){ ack.classList.remove('hide'); }, 650));                        // the chat answers right away
+    timers.push(setTimeout(function(){ gen.classList.remove('hide'); txt.textContent = 'replied in ~2s · image on its way'; }, 1000));
+    timers.push(setTimeout(function(){                                                                 // the image lands via long-poll
+      img.insertAdjacentHTML('beforeend', L.svg);
+      requestAnimationFrame(function(){ gen.classList.add('done'); });
+      txt.textContent = L.note + ' · delivered by long-poll';
+    }, 2900));
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ run(c.dataset.look); }); });
+  // play once when it first scrolls into view
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); run('beach'); } }, {threshold:.5});
+    io.observe(phone);
+  }
 })();
 </script>
 <script>
