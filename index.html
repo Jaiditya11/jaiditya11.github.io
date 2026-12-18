@@ -34,6 +34,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--teal);color:#0b0d12}
@@ -132,7 +133,8 @@ section{position:relative;padding:130px 0}
 .fig span{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.5}
 .fig.wide{grid-column:span 2;display:flex;align-items:center;gap:18px}
 .fig.wide b{font-size:26px}
-@media (max-width:900px){.about__grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:900px){.about__grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:560px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fig{padding:16px}.fig b{font-size:28px}.fig span{font-size:11.5px}}
 
 /* expertise */
 #expertise{background:linear-gradient(var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))}
@@ -174,6 +176,7 @@ section{position:relative;padding:130px 0}
 .gen__txt{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px}
 @keyframes shimmer{to{background-position:-150% 0}}
 @media (max-width:900px){.feature{grid-template-columns:1fr}}
+@media (max-width:560px){.phone{width:min(250px,70%)}.xcard{padding:26px 20px 28px}html .top{width:40px;height:40px;right:16px;bottom:16px;border-radius:50%}}
 
 .filters{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:baseline;margin:90px 0 30px;color:var(--mute);font-size:16px}
 .filters button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:4px 2px}
@@ -313,6 +316,7 @@ html{color-scheme:dark}
 [data-theme="light"] .theme .sun{display:none}
 @media (max-width:860px){.nav__right{gap:14px}}
 .theme-wrap{position:relative;display:inline-flex}
+.nav.stuck .theme-hint{display:none!important}
 .theme-hint{display:none;position:absolute;top:calc(100% + 12px);right:-6px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#fff;background:var(--ink);padding:6px 11px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:hintbob 1.6s ease-in-out infinite}
 .theme-hint::before{content:"";position:absolute;top:-5px;right:20px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}
 html.show-hint[data-theme="light"] .theme-hint{display:block}
