@@ -18,14 +18,18 @@
 <meta property="og:image:alt" content="Jaiditya Nair, Product Engineer: AI, backend, web and mobile">
 <meta name="twitter:image" content="https://jaiditya11.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#f6f7fa">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement,t="light";try{var s=localStorage.getItem("theme");if(s==="dark")t="dark";if(!localStorage.getItem("themeTried"))r.classList.add("show-hint")}catch(e){}r.setAttribute("data-theme",t)})()</script>
 <style>
 :root{
   --bg:#0b0d12; --bg2:#11141b; --card:#151923; --line:#262c3a;
-  --ink:#eef1f7; --mute:#97a0b3; --dim:#5d6577;
+  --ink:#eef1f7; --mute:#97a0b3; --dim:#5d6577; --body:#c9cfdc;
   --teal:#5eead4; --amber:#fbbf24; --rose:#fb7185; --violet:#a78bfa; --blue:#60a5fa;
   --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -33,6 +37,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--teal);color:#0b0d12}
@@ -122,16 +127,21 @@ section{position:relative;padding:130px 0}
 
 /* about */
 .about__grid{display:grid;grid-template-columns:1.35fr 1fr;gap:70px;margin-top:50px;align-items:start}
-.about__text p{font-family:var(--mono);font-size:16px;line-height:1.85;color:#c9cfdc;margin-bottom:18px}
+.about__text p{font-family:var(--mono);font-size:16px;line-height:1.85;color:var(--body);margin-bottom:18px}
 .about__text p strong{color:var(--ink);font-weight:500}
 .about__text .hl{color:var(--teal)}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figlink{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}.figlink:hover{border-color:var(--teal);transform:translateY(-2px)}
+a.hl{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.paperlink{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.paperlink:hover{color:var(--ink)}
 .fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .fig b{display:block;font-size:40px;line-height:1;font-weight:700;background:linear-gradient(120deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .fig span{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.5}
 .fig.wide{grid-column:span 2;display:flex;align-items:center;gap:18px}
 .fig.wide b{font-size:26px}
-@media (max-width:900px){.about__grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:900px){.about__grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:560px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fig{padding:16px}.fig b{font-size:28px}.fig span{font-size:11.5px}}
 
 /* expertise */
 #expertise{background:linear-gradient(var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))}
@@ -147,14 +157,14 @@ section{position:relative;padding:130px 0}
 .xcard h3{font-size:24px;line-height:1.2;font-weight:600}
 .xcard h3 u{text-decoration:none;background:linear-gradient(var(--c),var(--c)) 0 88%/100% 6px no-repeat}
 .tag{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:26px}
-.xcard p{font-family:var(--mono);font-size:14.5px;line-height:1.75;color:#c9cfdc;border-left:2px solid #3a4152;padding:6px 0 6px 18px;margin:8px 0 8px 10px}
+.xcard p{font-family:var(--mono);font-size:14.5px;line-height:1.75;color:var(--body);border-left:2px solid #3a4152;padding:6px 0 6px 18px;margin:8px 0 8px 10px}
 @media (max-width:900px){.cards{grid-template-columns:1fr;gap:0}.xcard{margin-left:0;margin-top:-1.5px}}
 
 /* work */
 .feature{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
-.feature__txt p{font-family:var(--mono);font-size:16px;line-height:1.85;color:#c9cfdc}
+.feature__txt p{font-family:var(--mono);font-size:16px;line-height:1.85;color:var(--body)}
 .feature__card{position:relative}
-.feature__kicker{font-size:15px;color:var(--mute);margin-top:30px}
+.feature__kicker{font-size:15px;color:var(--mute);margin-top:0}
 .feature__name{font-family:var(--mono);font-size:32px;font-weight:700;margin:6px 0 18px}
 .btn{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:15px;font-weight:500;background:var(--violet);color:#0b0d12;border:0;padding:13px 24px;border-radius:4px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(167,139,250,.7)}
@@ -166,13 +176,45 @@ section{position:relative;padding:130px 0}
 .phone__notch{position:absolute;top:8px;left:50%;width:90px;height:22px;background:#05070a;border-radius:12px;transform:translateX(-50%)}
 .bub{max-width:82%;padding:10px 13px;border-radius:16px;font-size:12.5px;line-height:1.45}
 .bub.me{align-self:flex-end;background:var(--violet);color:#0b0d12;border-bottom-right-radius:4px}
-.bub.ai{background:#222838;border-bottom-left-radius:4px}
+.bub.ai{background:#222838;color:#e6e9ef;border-bottom-left-radius:4px}
 .gen{background:#222838;border-radius:16px;border-bottom-left-radius:4px;padding:12px;width:78%}
 .gen__img{height:150px;border-radius:10px;background:linear-gradient(110deg,#2a3142 30%,#3b4459 50%,#2a3142 70%);background-size:250% 100%;animation:shimmer 1.6s linear infinite;display:grid;place-items:center}
 .gen__img span{font-family:var(--mono);font-size:11px;color:var(--teal)}
-.gen__txt{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px}
+.gen__txt{font-family:var(--mono);font-size:11px;color:#8b94a6;margin-top:8px}
 @keyframes shimmer{to{background-position:-150% 0}}
+.gen__img{position:relative;overflow:hidden}
+.gen__img svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.06);transition:opacity .5s,transform .7s}
+.gen.done .gen__img{animation:none;background:#2a3142}
+.gen.done .gen__img svg{opacity:1;transform:none}
+.gen.done .gen__img span{display:none}
+.phone__screen .bub,.phone__screen .gen{transition:opacity .35s,transform .35s}
+.phone__screen .hide{opacity:0;transform:translateY(8px)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.chip:hover,.chip.on{border-color:var(--teal);color:var(--teal)}
+.chip:disabled{opacity:.5;cursor:default}
+.demo__hint{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:34px}
+.demo__hint br{display:none}
+@media (min-width:901px){
+  .feature__card{display:flex;align-items:center;gap:34px}
+  .feature__card .phone{width:300px;flex:none;margin:0}
+  .demo__ctl{flex:1;min-width:0}
+  .demo__hint{text-align:left;margin:0 0 14px;font-size:14px;color:var(--ink);font-weight:500}
+  .demo__hint br{display:inline}
+  .demo__hint span{font-size:12px;color:var(--mute);font-weight:400}
+  .demo__ctl .chips{flex-direction:column;align-items:flex-start;margin:0}
+  .demo__ctl .chip{position:relative}
+  .demo__ctl .chip.on::before{content:"";position:absolute;left:-18px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--teal);transform:translateY(-50%)}
+}
+.also{margin-top:44px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;background:var(--card)}
+.also__k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.feature__txt .also__name{font-family:var(--sans);font-size:22px;font-weight:600;color:var(--ink);margin:4px 0 6px;line-height:1.3}
+.feature__txt .also__txt{font-size:14px;line-height:1.75}
+.also__txt b{color:var(--ink);font-weight:500}
+.also__go{margin-top:10px;background:none;border:0;padding:0;font-family:var(--mono);font-size:14px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:4px}
+.also__go:hover{color:var(--teal)}
 @media (max-width:900px){.feature{grid-template-columns:1fr}}
+@media (max-width:560px){.phone{width:min(250px,70%)}.xcard{padding:26px 20px 28px}html .top{width:40px;height:40px;right:16px;bottom:16px;border-radius:50%}}
 
 .filters{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:baseline;margin:90px 0 30px;color:var(--mute);font-size:16px}
 .filters button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:4px 2px}
@@ -209,7 +251,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .dlg__body h3{font-size:28px;line-height:1.25;margin-bottom:6px}
 .dlg__body .dek{color:var(--mute);margin-bottom:22px}
 .dlg__body h4{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:26px 0 8px}
-.dlg__body p{color:#c9cfdc;margin-bottom:14px}
+.dlg__body p{color:var(--body);margin-bottom:14px}
 .dlg__body code{font-family:var(--mono);font-size:.88em;background:#1d2230;padding:1px 6px;border-radius:4px}
 .dlg__body .note{font-family:var(--mono);font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
 
@@ -224,9 +266,9 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .job h3{font-size:26px;font-weight:600;line-height:1.25}
 .job h3 a,.job h3 span{color:var(--teal);text-decoration:none}
 .job__co{font-family:var(--mono);font-size:13.5px;color:var(--mute);margin:6px 0 16px}
-.job__lede{color:#c9cfdc;margin-bottom:16px;max-width:720px}
+.job__lede{color:var(--body);margin-bottom:16px;max-width:720px}
 .job ul{list-style:none;max-width:760px}
-.job li{position:relative;padding-left:22px;margin-bottom:10px;color:#c9cfdc;font-size:16px}
+.job li{position:relative;padding-left:22px;margin-bottom:10px;color:var(--body);font-size:16px}
 .job li::before{content:"▹";position:absolute;left:0;color:var(--teal)}
 .job li b{color:var(--ink);font-weight:600}
 .job__group{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:22px 0 10px}
@@ -246,7 +288,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .rcard__k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
 .rcard h3{font-size:21px;line-height:1.3;margin:10px 0 6px}
 .rcard__m{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-bottom:12px}
-.rcard p{color:#c9cfdc;font-size:15px}
+.rcard p{color:var(--body);font-size:15px}
 .edu{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:40px;font-family:var(--mono);font-size:14px;color:var(--mute)}
 .edu b{color:var(--ink);font-weight:500}
 @media (max-width:900px){.rgrid{grid-template-columns:1fr}}
@@ -255,7 +297,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px;border-radius:10px;overflow:hidden}
 .stack div{background:var(--bg);padding:24px}
 .stack h4{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-.stack p{color:#c9cfdc;font-size:15px;line-height:1.7}
+.stack p{color:var(--body);font-size:15px;line-height:1.7}
 @media (max-width:900px){.stack{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.stack{grid-template-columns:1fr}}
 
@@ -270,6 +312,68 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
 .top{position:fixed;right:26px;bottom:26px;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:var(--violet);border:0;cursor:pointer;z-index:40;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .top.on{opacity:1;pointer-events:auto;transform:none}
 
+/* ---------- light theme ---------- */
+html[data-theme="light"]{
+  --bg:#f6f7fa; --bg2:#eceff5; --card:#ffffff; --line:#d9dfe8;
+  --ink:#0d1117; --mute:#556072; --dim:#8b94a6; --body:#2e3646;
+  --teal:#0d9488; --amber:#b45309; --rose:#e11d48; --violet:#7c3aed; --blue:#2563eb;
+  color-scheme:light;
+}
+html{color-scheme:dark}
+[data-theme="light"] ::selection{color:#fff}
+[data-theme="light"] .nav.stuck{background:rgba(246,247,250,.78)}
+@media (max-width:860px){[data-theme="light"] .nav ul{background:rgba(246,247,250,.97)}}
+/* light hero cubes: pale gray glass so the dark name reads on top */
+[data-theme="light"] .cube i{border-color:rgba(13,17,23,.10)}
+[data-theme="light"] .cube i:nth-child(1){background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(214,219,228,.7))}
+[data-theme="light"] .cube i:nth-child(2){background:linear-gradient(135deg,#e6e9ef,#d5dae3)}
+[data-theme="light"] .cube i:nth-child(3){background:linear-gradient(160deg,rgba(13,148,136,.14),#dfe3ea 60%)}
+[data-theme="light"] .cube i:nth-child(4){background:linear-gradient(160deg,rgba(245,158,11,.28),#e2e5ec 65%)}
+[data-theme="light"] .cube i:nth-child(5){background:linear-gradient(180deg,rgba(245,158,11,.30),#e8ebf0)}
+[data-theme="light"] .cube i:nth-child(6){background:#d3d8e1}
+[data-theme="light"] .hero{background:radial-gradient(1200px 700px at 50% 30%,#e3e8f2 0%,var(--bg) 62%)}
+[data-theme="light"] .codebg{color:#c9d0dc}
+[data-theme="light"] .codebg .k{color:#c7bde6}[data-theme="light"] .codebg .s{color:#b5d6d1}[data-theme="light"] .codebg .c{color:#d6dbe3}
+[data-theme="light"] .xcard{background:rgba(255,255,255,.92);border-color:#cfd6e1}
+[data-theme="light"] .xcard:hover{background:#fff}
+[data-theme="light"] .xcard p{border-left-color:#cfd6e1}
+[data-theme="light"] .btn{color:#fff}
+[data-theme="light"] .btn.ghost{color:var(--ink)}
+[data-theme="light"] .work:hover{border-color:#c2cad8;box-shadow:0 30px 60px -30px rgba(20,30,50,.35)}
+[data-theme="light"] .dlg__top{background:rgba(236,239,245,.96)}
+[data-theme="light"] .dlg__body code{background:#e4e8f0}
+[data-theme="light"] dialog::backdrop{background:rgba(20,24,33,.45)}
+
+/* ---------- theme toggle ---------- */
+.nav__right{display:flex;align-items:center;gap:26px}
+.theme{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .3s}
+.theme:hover{border-color:var(--teal);transform:rotate(-14deg)}
+.theme svg{width:18px;height:18px}
+.theme .moon{display:none}
+[data-theme="light"] .theme .moon{display:block}
+[data-theme="light"] .theme .sun{display:none}
+@media (max-width:860px){.nav__right{gap:14px}}
+.theme-wrap{position:relative;display:inline-flex}
+.nav.stuck .theme-hint{display:none!important}
+.theme-hint{display:none;position:absolute;top:calc(100% + 12px);right:-6px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#fff;background:var(--ink);padding:6px 11px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:hintbob 1.6s ease-in-out infinite}
+.theme-hint::before{content:"";position:absolute;top:-5px;right:20px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}
+html.show-hint[data-theme="light"] .theme-hint{display:block}
+html.show-hint[data-theme="light"] .theme{border-color:var(--teal);box-shadow:0 0 0 0 rgba(13,148,136,.45);animation:hintpulse 1.8s ease-out infinite}
+@keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes hintpulse{0%{box-shadow:0 0 0 0 rgba(13,148,136,.45)}70%,100%{box-shadow:0 0 0 12px rgba(13,148,136,0)}}
+@media (prefers-reduced-motion:reduce){.theme-hint,html.show-hint .theme{animation:none}}
+
+/* ---------- symbiote transition (View Transitions; the clip path is drawn by JS) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:symhold var(--symdur,1.6s) linear both;mix-blend-mode:normal}
+html.vt-shrink::view-transition-old(root){z-index:2}
+html.vt-shrink::view-transition-new(root){z-index:1}
+@keyframes symhold{from{opacity:1}to{opacity:1}}
+.sym-ink{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;display:none}
+html.vt-ink .sym-ink{display:block;view-transition-name:symbiote}
+::view-transition-group(symbiote){animation:none;z-index:3}
+::view-transition-new(symbiote){animation:none}
+::view-transition-old(symbiote){display:none}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal{opacity:1;transform:none}
@@ -283,7 +387,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="logo" href="#home" aria-label="Jaiditya Nair, home">jaiditya<b>.</b><i>_</i></a>
-    <button class="burger" aria-expanded="false" aria-controls="menu">// menu</button>
+    <div class="nav__right">
     <ul id="menu">
       <li><a href="#about"><sup>01</sup><span>// </span>about</a></li>
       <li><a href="#expertise"><sup>02</sup><span>// </span>expertise</a></li>
@@ -291,6 +395,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
       <li><a href="#experience"><sup>04</sup><span>// </span>experience</a></li>
       <li><a href="#contact"><sup>05</sup><span>// </span>contact</a></li>
     </ul>
+    <span class="theme-wrap">
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+    </button>
+    <span class="theme-hint" aria-hidden="true">try dark mode</span>
+    </span>
+    <button class="burger" aria-expanded="false" aria-controls="menu">// menu</button>
+    </div>
   </div>
 </header>
 
@@ -325,7 +438,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
     <div class="about__grid">
       <div class="about__text reveal" style="--d:2">
         <p>I'm a full-stack product engineer. I build AI-powered products end to end, and I don't stop at the API boundary: <strong>the Postgres migration, the FastAPI or Node endpoint, and the Next.js or React Native screen</strong> are usually all mine.</p>
-        <p>I came to this from research. I published a <span class="hl">Springer paper on retrieval-augmented generation for code synthesis</span>, then spent two internships putting language models to work on real document and identity problems.</p>
+        <p>I came to this from research. I published a <a class="hl" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Springer paper on retrieval-augmented generation for code synthesis</a>, then spent two internships putting language models to work on real document and identity problems.</p>
         <p>Since Dec 2025 I've been a product engineer at <strong>Shoppin'</strong>, a VC-backed AI fashion and made-to-measure tailoring startup. You can search a garment from a photo, ask an AI stylist for outfits, and order clothes made to your measurements. I joined as an intern and was promoted to Product Engineer in Mar 2026.</p>
         <p>The thread through all of it: get reliable structure out of a probabilistic model, then build something people can trust on top of it.</p>
       </div>
@@ -334,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
         <div class="fig"><b>~2.9s</b><span>video downloads, down from 10–15s in testing</span></div>
         <div class="fig"><b>~30</b><span>lock-aware PostgreSQL migrations shipped</span></div>
         <div class="fig"><b>4</b><span>layers: DB, API, web and mobile</span></div>
-        <div class="fig wide"><b>Springer</b><span>“From Prompt to Programs: A RAG-Based Framework for Code Synthesis”, 2025</span></div>
+        <a class="fig wide figlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener" aria-label="Read the Springer paper"><b>Springer</b><span>“From Prompt to Programs: A RAG-Based Framework for Code Synthesis”, 2025 ↗</span></a>
       </div>
     </div>
   </div>
@@ -398,17 +511,31 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);f
 
     <div class="feature">
       <div class="feature__txt reveal">
-        <p>The AI stylist chat used to freeze for about ten seconds while it generated an image. I moved generation to a background task, added a long-poll endpoint, and built the “creating image” loader in the app. Old app versions kept working the whole time.</p>
         <p class="feature__kicker">Featured project</p>
         <p class="feature__name">Async AI image generation</p>
-        <button class="btn" data-open="w-async">View project</button>
+        <p>The AI stylist chat held the request open for about ten seconds while the model generated each image, so the whole chat froze. I moved generation into a background task: the chat now replies in about two seconds, and a long-poll endpoint hands the image over the moment it's ready. The app just shows a loader in the meantime, and old app versions kept working the whole time.</p>
+        <button class="btn" data-open="w-async" style="margin-top:14px">View project</button>
+        <div class="also">
+          <span class="also__k">Also built</span>
+          <p class="also__name">Visual product search</p>
+          <p class="also__txt">Snap a photo of a garment and get the closest products from the catalog: <b>Gemini</b> embeddings, <b>Zilliz</b> vector search, prices pulled live from the storefront.</p>
+          <button class="also__go" type="button" data-open="w-visual">Read the story</button>
+        </div>
       </div>
-      <div class="feature__card reveal" style="--d:2" aria-hidden="true">
-        <div class="phone"><div class="phone__notch"></div>
-          <div class="phone__screen">
-            <div class="bub me">Show me a linen shirt look for a beach wedding</div>
-            <div class="bub ai">On it. Generating a look for you…</div>
-            <div class="gen"><div class="gen__img"><span>creating image</span></div><div class="gen__txt">picking fabrics · ~2s to respond</div></div>
+      <div class="feature__card reveal" style="--d:2">
+        <div class="phone" id="demoPhone"><div class="phone__notch"></div>
+          <div class="phone__screen" aria-live="polite">
+            <div class="bub me" id="demoAsk">Show me a linen shirt look for a beach wedding</div>
+            <div class="bub ai" id="demoAck">On it. Generating a look for you…</div>
+            <div class="gen" id="demoGen"><div class="gen__img"><span>tap a prompt below</span></div><div class="gen__txt">replied in ~2s · image on its way</div></div>
+          </div>
+        </div>
+        <div class="demo__ctl">
+          <p class="demo__hint">Try the stylist<br><span>pick a prompt</span></p>
+          <div class="chips" id="demoChips" role="group" aria-label="Try the stylist demo">
+            <button type="button" class="chip" data-look="beach">Beach wedding</button>
+            <button type="button" class="chip" data-look="street">Streetwear</button>
+            <button type="button" class="chip" data-look="office">Office</button>
           </div>
         </div>
       </div>
@@ -452,7 +579,7 @@ GET  /await?timeout=55
         </div>
       </article>
 
-      <article class="work reveal" data-cat="ai backend" style="--d:1">
+      <article class="work reveal" id="w-visual" data-cat="ai backend" style="--d:1">
         <div class="work__art" data-big="0.9" style="--g:linear-gradient(135deg,#0f4c4a,#141823)"><pre>image → gemini-embedding
       → L2 normalise
       → Zilliz ANN → catalog</pre></div>
@@ -637,6 +764,7 @@ useThemedStyles()    // live toggle</pre></div>
           <p>An AI agent that generates Python from natural language through a retrieval-augmented pipeline: LlamaIndex for indexing and query routing, Mistral and CodeLlama served locally via Ollama, and Pydantic validating the structured output.</p>
           <h4>The idea</h4>
           <p>A model asked to write code cold will invent APIs. Retrieving the relevant documentation first keeps it to interfaces that exist. Routing matters because retrieving from the wrong corpus is worse than retrieving nothing, and validation matters because an agent's output has to be usable by a machine, not just plausible.</p>
+          <p><a class="paperlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Read the paper on Springer ↗</a></p>
           <p class="note">LlamaIndex · Ollama · Mistral · CodeLlama · Pydantic</p>
         </div>
       </article>
@@ -766,6 +894,7 @@ MOTA 76.6 · 40–155 FPS</pre></div>
         <h3>From Prompt to Programs: A RAG-Based Framework for Code Synthesis</h3>
         <p class="rcard__m">peer-reviewed</p>
         <p>Retrieval as a way to ground code generation, with structured validation of model output. The root of everything I now do with language models in production.</p>
+        <a class="paperlink" href="https://link.springer.com/chapter/10.1007/978-981-96-7508-1_39" target="_blank" rel="noopener">Read the paper on Springer ↗</a>
       </article>
       <article class="rcard reveal" style="--d:1">
         <p class="rcard__k">Certification</p>
@@ -931,6 +1060,276 @@ MOTA 76.6 · 40–155 FPS</pre></div>
   });
   dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   dlg.addEventListener('close', function(){ if (opener) opener.focus(); });
+})();
+</script>
+<script>
+/* Stylist demo in the featured phone: the chat answers fast, the image arrives later (as in the async rework). */
+(function(){
+  var phone = document.getElementById('demoPhone'); if (!phone) return;
+  var ask = document.getElementById('demoAsk'), ack = document.getElementById('demoAck'), gen = document.getElementById('demoGen');
+  var img = gen.querySelector('.gen__img'), label = img.querySelector('span'), txt = gen.querySelector('.gen__txt');
+  var chips = document.querySelectorAll('#demoChips .chip'), timers = [];
+  function look(sky, ground, shirt, trousers, accent, extra){
+    return '<svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="g' + shirt.slice(1) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs>'
+      + '<rect width="200" height="150" fill="url(#g' + shirt.slice(1) + ')"/>' + (extra || '') + '<rect y="112" width="200" height="38" fill="' + ground + '"/>'
+      + '<path d="M86 30c4 5 24 5 28 0l20 8 10 30-14 4-4-12v50H74V60l-4 12-14-4 10-30z" fill="' + shirt + '"/>'
+      + '<path d="M93 30l7 12 7-12" fill="none" stroke="' + accent + '" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<path d="M100 42v38" stroke="' + accent + '" stroke-width="1.2" stroke-dasharray="2 5" opacity=".7"/>'
+      + '<path d="M76 110h48l-3 32h-17l-4-24-4 24H79z" fill="' + trousers + '"/>'
+      + '<circle cx="100" cy="21" r="9" fill="#e8c4a0"/></svg>';
+  }
+  var LOOKS = {
+    beach: {ask:'Show me a linen shirt look for a beach wedding', note:'linen shirt · stone chinos',
+      svg: look(['#8fd3f4','#d9f1fb'], '#ecd9b0', '#f4efe4', '#cdbb98', '#b9ad95', '<circle cx="162" cy="30" r="13" fill="#ffe08a"/><rect y="100" width="200" height="14" fill="#5fb7d6"/>')},
+    street: {ask:'Give me an all-black streetwear fit', note:'oversized tee · cargo pants',
+      svg: look(['#3a3f4b','#6b6f7a'], '#2a2d33', '#16181d', '#3b3f2f', '#5eead4', '<rect x="20" y="40" width="26" height="72" fill="#2b2f37"/><rect x="152" y="26" width="30" height="86" fill="#2b2f37"/>')},
+    office: {ask:'Something sharp for a Monday office meeting', note:'oxford shirt · navy trousers',
+      svg: look(['#e9edf3','#cfd8e3'], '#b9c2cf', '#cfe0f5', '#1f2a44', '#7d93b5', '<rect x="22" y="24" width="44" height="54" rx="3" fill="#f7f9fc" stroke="#aab4c2"/><rect x="138" y="30" width="40" height="46" rx="3" fill="#f7f9fc" stroke="#aab4c2"/>')}
+  };
+  function run(key){
+    if (io) io.disconnect();
+    var L = LOOKS[key]; timers.forEach(clearTimeout); timers = [];
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.look === key); });
+    img.querySelectorAll('svg').forEach(function(o){ o.remove(); });
+    gen.classList.remove('done'); label.textContent = 'creating image';
+    ask.textContent = L.ask; ask.classList.add('hide'); ack.classList.add('hide'); gen.classList.add('hide');
+    timers.push(setTimeout(function(){ ask.classList.remove('hide'); }, 120));
+    timers.push(setTimeout(function(){ ack.classList.remove('hide'); }, 650));                        // the chat answers right away
+    timers.push(setTimeout(function(){ gen.classList.remove('hide'); txt.textContent = 'replied in ~2s · image on its way'; }, 1000));
+    timers.push(setTimeout(function(){                                                                 // the image lands via long-poll
+      img.insertAdjacentHTML('beforeend', L.svg);
+      requestAnimationFrame(function(){ gen.classList.add('done'); });
+      txt.textContent = L.note + ' · delivered by long-poll';
+    }, 2900));
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ run(c.dataset.look); }); });
+  // play once when it first scrolls into view
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); run('beach'); } }, {threshold:.5});
+    io.observe(phone);
+  }
+})();
+</script>
+<script>
+/* Theme toggle with a "symbiote" transition.
+   The reveal uses the View Transitions API, so the real light/dark theme appears behind the
+   moving edge (a clip path on the new or old page snapshot, redrawn every frame).
+   The ink (rim and tendrils) is painted on a canvas with its own view-transition-name, so it
+   sits live on top of both snapshots. Instant switch without View Transitions or with reduced motion.
+
+   The edge shape and tendril rendering are adapted from "Symbiote" by Vishal Kaithoju
+   (https://github.com/vishalx0707/symbiote):
+   Copyright (c) 2026 Vishal Kaithoju. MIT License. Permission is hereby granted, free of charge,
+   to any person obtaining a copy of this software and associated documentation files (the
+   "Software"), to deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+   Software, and to permit persons to whom the Software is furnished to do so, subject to the
+   following conditions: The above copyright notice and this permission notice shall be included
+   in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+   WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var clipStyle = document.createElement('style'); document.head.appendChild(clipStyle);
+  var cv = document.createElement('canvas'); cv.className = 'sym-ink'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var busy = false;
+
+  function current(){ return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f6f7fa' : '#0b0d12');
+    btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+  apply(current());
+
+  var min = Math.min, max = Math.max, hypot = Math.hypot, sin = Math.sin, cos = Math.cos, PI = Math.PI, tau = 2 * PI;
+  function clamp(u){ return max(0, min(1, u)); }
+  function smooth(u){ var s = clamp(u); return s * s * (3 - 2 * s); }
+
+  // Contours with a changing cross section instead of constant-width strokes.
+  function ribbon(c, points, color, offset, thickness, closed){
+    var count = points.length, path = new Path2D();
+    [1, -1].forEach(function(side){
+      for (var j = 0; j <= count; j++) {
+        var n = closed ? j % count : min(j, count - 1);
+        var p = points[side === 1 ? n : count - 1 - n];
+        var half = typeof thickness === 'number' ? thickness : thickness(p);
+        var d = p.r * (offset + side * half);
+        path.lineTo(p.x + p.nx * d, p.y + p.ny * d);
+      }
+    });
+    c.fillStyle = color; c.fill(path);
+  }
+  // Glossy black body: contact shadow, body, two sheens, a glint, and a rim light on the far side.
+  function coat(c, points, closed){
+    var i, p;
+    if (!closed) for (var pass = 0; pass < 2; pass++) {
+      var prev = points[0];
+      for (i = 1; i < points.length - 1; i++) {
+        p = points[i]; var next = points[i + 1];
+        var x = (prev.x + 2 * p.x + next.x) / 4, y = (prev.y + 2 * p.y + next.y) / 4;
+        prev = p; points[i] = {x:x, y:y, r:p.r, phase:p.phase};
+      }
+    }
+    for (i = 0; i < points.length; i++) {
+      p = points[i];
+      var pv = points[i - 1] || (closed ? points[points.length - 1] : p), nx = points[i + 1] || (closed ? points[0] : p);
+      var dx = nx.x - pv.x, dy = nx.y - pv.y, len = hypot(dx, dy) || 1;
+      p.nx = -dy / len; p.ny = dx / len;
+      var facing = .55 * p.nx + .83 * p.ny;
+      p.light = smooth(.57 + .48 * facing + .34 * sin(p.phase));
+      p.glint = smooth(2.8 * (p.light - .67) + .27 * cos(1.7 * p.phase));
+    }
+    c.save(); c.translate(0, 2);
+    ribbon(c, points, '#00091a14', 0, 1.2, closed);
+    ribbon(c, points, '#00091a1a', 0, 1.07, closed);
+    c.restore();
+    ribbon(c, points, '#040508', 0, 1, closed);
+    ribbon(c, points, '#11151d', -.29, function(p){ return .31 * p.light; }, closed);
+    ribbon(c, points, '#28313e', -.44, function(p){ return .16 * p.light; }, closed);
+    ribbon(c, points, '#627589', -.49, function(p){ return .07 * p.glint; }, closed);
+    ribbon(c, points, '#c1d4e5', -.51, function(p){ return .026 * p.glint * p.glint; }, closed);
+    ribbon(c, points, '#1b232e', .69, function(p){ return .14 * (1 - .8 * p.light); }, closed);
+    ribbon(c, points, '#8e9bae', .7, function(p){ return .032 * smooth(.75 - p.light + .32 * cos(p.phase)); }, closed);
+  }
+
+  // Returns render(t): paints the ink for progress t (0 = nothing, 1 = full cover) and returns the edge as an SVG path.
+  function makeField(c, x, y, w, h, spreading, mobile){
+    var far = hypot(max(x, w - x), max(y, h - y));
+    var scale = min(mobile ? min(w, h) / 530 : 1.55, far / 1110);
+    var count = mobile ? 36 : 54, arms = [];
+    for (var i = 0; i < count; i++) {
+      var angle = tau * (i + .31 * sin(i * 31)) / count;
+      arms.push({angle:angle, seed:3.71 * i, dx:cos(angle), dy:sin(angle),
+        length:153 + 80 * sin(8.6 * i) + 46 * cos(i * 17), size:20 + 8 * cos(i * 5.6) + 5 * sin(i * 7.8),
+        speed:17 + 4 * sin(i * 7), side:i % 2 ? 1 : -1});
+    }
+    var segments = mobile ? 160 : 352, trunkSteps = mobile ? 26 : 48, forkSteps = mobile ? 12 : 22, rootSteps = mobile ? 6 : 12;
+    var angles = [];
+    for (i = 0; i < segments; i++) { var a = i * tau / segments; angles.push({a:a, dx:cos(a), dy:sin(a)}); }
+
+    return function(t){
+      c.clearRect(0, 0, w, h);
+      var pulse = sin(PI * t);
+      var strength = scale * smooth(t * 3.8) * smooth((1 - t) * 4.4);
+      var radius = (far + 8) * (.62 * t + .38 * smooth(t));
+      var wave = t * 7.5;
+      function boundary(a){
+        var folds = 44 * sin(5 * a + wave * .4) + 33 * cos(9 * a - wave * .36) + 20 * sin(16 * a + wave * .7)
+                  + 8 * cos(29 * a - wave) + 4 * sin(43 * a + wave);
+        return radius + folds * strength;
+      }
+      var rim = [], d = [];
+      angles.forEach(function(g){
+        var r = max(0, boundary(g.a)), px = x + g.dx * r, py = y + g.dy * r, phase = 23 * g.a + wave;
+        rim.push({x:px, y:py, r:strength * (11 + 4 * sin(phase) + 3 * cos(7 * g.a - wave)), phase:phase});
+        d.push((Math.round(px * 10) / 10) + ' ' + (Math.round(py * 10) / 10));
+      });
+      var edge = 'M' + d.join('L') + 'Z';
+      if (strength < .01) return edge;
+      coat(c, rim, true);
+
+      arms.forEach(function(arm){
+        var base = boundary(arm.angle), bx = x + arm.dx * base, by = y + arm.dy * base;
+        if (bx < -90 * scale || bx > w + 90 * scale || by < -90 * scale || by > h + 90 * scale) return;
+        // The tip finds purchase, stretches out and waits while the root catches up.
+        var cycle = t * arm.speed + arm.seed;
+        var grip = smooth(.5 + .5 * sin(cycle));
+        var pull = spreading ? 1 : .88 + .34 * smooth(.45 + .65 * sin(cycle - 1));
+        var reach = strength * (arm.length * (.74 + .32 * grip) + 14 * sin(cycle * .63)) * pull;
+        var thickness = (arm.size * strength * (.91 - .24 * grip)) / Math.sqrt(pull);
+        var bend = .55 + .45 * pulse, seed = arm.seed, dx = arm.dx, dy = arm.dy, side = arm.side;
+        // Bends are fixed in page space, so they travel down the body as the root advances.
+        function trail(distance){
+          var k = distance / scale;
+          return (25 * sin(k * .025 + seed) + 10 * cos(k * .049 + seed * 3) + 22 * sin(k * .014 - seed)) * strength * bend;
+        }
+        var start = trail(base);
+        function center(u){
+          var distance = base + reach * u;
+          var offset = trail(distance) - start * (1 - smooth(u * 1.4))
+            + strength * u * (11 * sin(cycle - 5 * u) + 18 * side * cos(cycle * .52 - 6 * u));
+          return {x: x + dx * distance - dy * offset, y: y + dy * distance + dx * offset};
+        }
+        var points = [], i, u, v;
+        // A submerged root narrows into the surface behind the advancing rim.
+        for (i = rootSteps; i > 0; i--) {
+          v = i / rootSteps;
+          var distance = base - 58 * strength * v, off = (trail(distance) - start) * .56;
+          points.push({x: x + distance * dx - off * dy, y: y + distance * dy + off * dx,
+            r: thickness * (1 - smooth(v)), phase: (distance / scale) * .064 - wave + seed});
+        }
+        for (i = 0; i <= trunkSteps; i++) {
+          u = i / trunkSteps;
+          var phase = ((base + reach * u) / scale) * .064 - wave + seed;
+          var taper = .72 * (1 - u) * (1 - u) + .28 * (1 - u) + .08;
+          var bulge = (.15 * sin(phase) + .09 * cos(phase * 1.86)) * smooth(u * 6);
+          var tip = .11 * grip * smooth((u - .84) * 9);
+          var cp = center(u);
+          points.push({x: cp.x, y: cp.y, r: thickness * (taper * (1 + bulge) + tip) * Math.sqrt(clamp((1 - u) * 18)), phase: phase});
+        }
+        // Smaller filaments split away from the trunk on their own rhythm.
+        var forks = arm.length > (mobile ? 205 : 140) ? 2 : 1;
+        for (var j = 0; j < forks; j++) {
+          var fork = [], origin = j ? .53 : .25, sign = j ? -side : side, split = seed + j * 2 + wave * 1.43, span = .53 + .2 * sin(split);
+          for (i = 0; i <= forkSteps; i++) {
+            u = i / forkSteps;
+            var fp = center(origin + u * span);
+            var spread = sign * strength * u * (49 + 22 * sin(split + 4 * u) + 13 * sin(seed - u * 9));
+            fork.push({x: fp.x - dy * spread, y: fp.y + dx * spread, r: thickness * (j ? .16 : .25) * Math.pow(1 - u, 1.25), phase: split + u * 9});
+          }
+          coat(c, fork);
+        }
+        coat(c, points);
+      });
+      return edge;
+    };
+  }
+
+  btn.addEventListener('click', function(){
+    if (busy) return;
+    root.classList.remove('show-hint');
+    try { localStorage.setItem('themeTried', '1'); } catch (e) {}
+    var next = current() === 'light' ? 'dark' : 'light';
+    if (!document.startViewTransition || reduced.matches || !window.Path2D) { apply(next); return; }
+    busy = true;
+    var r = btn.getBoundingClientRect(), toDark = next === 'dark';
+    var w = root.clientWidth, h = innerHeight;
+    var mobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    var DUR = mobile ? 950 : 1250;
+    // A bounded, CPU-backed canvas keeps the ribbon drawing cheap.
+    var dpr = min(1.25, window.devicePixelRatio || 1, Math.sqrt((mobile ? 540000 : 1250000) / (w * h)));
+    cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr);
+    var ctx = cv.getContext('2d', {willReadFrequently: true});
+    ctx.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0);
+    var render = makeField(ctx, r.left + r.width / 2, r.top + r.height / 2, w, h, toDark, mobile);
+    var which = toDark ? 'new' : 'old';    // to dark: the symbiote spreads; to light: it pulls back into the button
+    function frame(t){ clipStyle.textContent = '::view-transition-' + which + '(root){clip-path:path("' + render(t) + '")}'; }
+    root.style.setProperty('--symdur', DUR + 'ms');
+    root.classList.toggle('vt-shrink', !toDark);
+    frame(toDark ? 0 : 1);
+    var vt = document.startViewTransition(function(){ apply(next); root.classList.add('vt-ink'); });
+    vt.ready.then(function(){
+      var t0 = performance.now();
+      requestAnimationFrame(function step(now){
+        var p = min(1, (now - t0) / DUR);
+        frame(toDark ? p : 1 - p);
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }).catch(function(){});
+    vt.finished.finally(function(){
+      busy = false; clipStyle.textContent = ''; ctx.clearRect(0, 0, w, h);
+      root.classList.remove('vt-shrink', 'vt-ink');
+    });
+  });
 })();
 </script>
 </body>
